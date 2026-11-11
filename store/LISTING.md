@@ -1,6 +1,6 @@
 # Kinebeat: App Store and TestFlight kit
 
-Kinebeat is the public, single-phone app (target `MotionMix` with `PUBLIC_BUILD` in the MotionMixApp repo). MotionMix stays the studio's own name and its own App Store record (6806063324, internal testing only). Everything below is for the **new** record: name Kinebeat, bundle id `com.openclaw.Kinebeat`, SKU `KINEBEAT001`, primary language English (U.S.). Paste-ready. Character counts are checked against Apple's limits.
+Kinebeat is the public, single-phone app (target `MotionMix` with `PUBLIC_BUILD` in the MotionMixApp repo). MotionMix stays the studio's own name and its own App Store record (6806063324, internal testing only). Everything below is for the **new** record: name Kinebeat, bundle id `app.kinebeat`, SKU `KINEBEAT001`, primary language English (U.S.). Paste-ready. Character counts are checked against Apple's limits.
 
 Checked against the app at Foundry motionmixapp main `7bd1846` plus the Kinebeat rename on 2026-11-11. If a feature changes, change this file in the same change.
 
