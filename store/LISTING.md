@@ -8,7 +8,7 @@ Already set on the record through the API on 2026-11-11: categories, subtitle, c
 
 Checked against the app at Foundry motionmixapp main on 2026-11-11. If a feature changes, change this file in the same change.
 
-Domain: `getbodybeat.com` (free on 2026-11-11, not bought yet; `bodybeat.app` and `bodybeat.com` belong to others).
+Domain: `bodybeat.dance` (picked 2026-11-11 after Mohamed turned down getbodybeat.com; not bought yet; no DNS record and the registry does not answer whois, so the registrar confirms it at purchase). `bodybeat.app`, `bodybeat.com` and `bodybeat.studio` belong to others; `bodybeat.io` and `bodybeat.ai` were free as fallbacks.
 
 ## App information
 
@@ -20,9 +20,9 @@ Domain: `getbodybeat.com` (free on 2026-11-11, not bought yet; `bodybeat.app` an
 | Secondary category | Entertainment |
 | Content rights | Does not contain, show or access third-party content. (The app reads the title of the song playing in Apple Music only to label a take on the phone; it does not play or show that content.) |
 | Age rating | 4+ (every questionnaire answer: None / No) |
-| Support URL | https://getbodybeat.com/support/ |
-| Marketing URL | https://getbodybeat.com/ |
-| Privacy policy URL | https://getbodybeat.com/privacy/ |
+| Support URL | https://bodybeat.dance/support/ |
+| Marketing URL | https://bodybeat.dance/ |
+| Privacy policy URL | https://bodybeat.dance/privacy/ |
 | Copyright | 2026 Mohamed Diomande |
 | Price | Free |
 
@@ -109,9 +109,9 @@ Still to confirm before the label is final: the device pass in `docs/PUBLIC-BETA
 > 3. Try a Bluetooth speaker or headphones.
 > 4. Tell us your iPhone model when something breaks. Screenshot in the app to send feedback.
 
-**Feedback email**: the address testers' feedback goes to (on file today: a personal AOL address; use support@getbodybeat.com once the domain's email forwarding is set up).
+**Feedback email**: the address testers' feedback goes to (not set on the Body Beat record yet; use support@bodybeat.dance once the domain's email forwarding is set up).
 
-**Marketing URL**: https://getbodybeat.com/ . **Privacy policy URL**: https://getbodybeat.com/privacy/
+**Marketing URL**: https://bodybeat.dance/ . **Privacy policy URL**: https://bodybeat.dance/privacy/
 
 **Groups** (on the Body Beat record, both made 2026-11-11)
 
