@@ -8,7 +8,7 @@ The public website for Body Beat, the single-phone app built from the MotionMixA
 - `store/LISTING.md`: store and beta text, privacy label answers, review notes
 - `assets/`: stylesheet and icons (the icon is the app's own AppIcon.png)
 
-Static files, no build step. Serve the folder as is. Domain: `getbodybeat.com` (HTTPS only, as every `.app` domain is).
+Static files, no build step. Serve the folder as is. Domain: `bodybeat.dance` (not bought yet). Serve it over HTTPS.
 
 Preview locally: `python3 -m http.server 8977 --directory .` then open http://127.0.0.1:8977/.
 
