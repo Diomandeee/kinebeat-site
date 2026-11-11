@@ -1,0 +1,24 @@
+{
+ "format": "foundry.assets.v1",
+ "origin": "https://github.com/Diomandeee/kinebeat-site",
+ "origin_commit": "9b67897c917256311ebdc8cb0782aa1f4c0af993",
+ "origin_branch": "main",
+ "scope": null,
+ "stripped": [
+  {
+   "path": "assets/apple-touch-icon.png",
+   "bytes": 2516,
+   "sha256": "cf28dcadf9b1eb30785decc3ccff6b6b61054824dacd7ce15708f4d5897c8960"
+  },
+  {
+   "path": "assets/icon-1024.png",
+   "bytes": 10336,
+   "sha256": "91748df9a8cdf87527cca5d6927a17115446592694d2d99c4b08d41c48ec80bb"
+  },
+  {
+   "path": "assets/favicon.png",
+   "bytes": 818,
+   "sha256": "93fa1e6ac3b7f9e55a81132b6c45603b857a2b9e9a86d0951c9e80ba1d7e630a"
+  }
+ ]
+}
