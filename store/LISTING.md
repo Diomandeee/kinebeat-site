@@ -1,28 +1,28 @@
-# Body Beat: App Store and TestFlight kit
+# Dancemaxing: App Store and TestFlight kit
 
-Body Beat is the public, single-phone app (target `MotionMix` with `PUBLIC_BUILD` in the MotionMixApp repo). MotionMix stays the studio's own name and its own App Store record (6806063324, internal testing only).
+Dancemaxing is the public, single-phone app (target `MotionMix` with `PUBLIC_BUILD` in the MotionMixApp repo). MotionMix stays the studio's own name and its own App Store record (6806063324, internal testing only).
 
-The record: **6833649973**, created 2026-11-11. Store name "Body Beat: Move to Music" (Apple holds the bare "Body Beat" and "BodyBeat" for other accounts; the name under the icon on the phone is "Body Beat"). Bundle id `com.diomande.bodybeat`, SKU `bodybeat-public-2026`, primary language English (U.S.). The older record "BodyBeat by Diomande" (6760225743) is a separate app and is left alone.
+The record: **6833654485 "Dancemaxing"**, created 2026-11-11. Bundle id `com.diomande.dancemaxing`, SKU `dancemaxing-2026`, primary language English (U.S.). Names tried and dropped the same day: Kinebeat, then Body Beat (record 6833649973 "Body Beat: Move to Music", nothing uploaded; Mohamed can remove it in App Store Connect). "BodyBeat by Diomande" (6760225743) is an older, separate app and is left alone.
 
-Already set on the record through the API on 2026-11-11: categories, subtitle, content rights, age rating, copyright, version 1.0 description, keywords and promotional text, the TestFlight beta description, and the groups "Body Beat Internal" and "Body Beat Public Beta". Still open: support, marketing and privacy URLs (the site is not live), the review contact phone, the feedback email.
+Already set on the record through the API on 2026-11-11: categories, subtitle, content rights, age rating, copyright, version 1.0 description, keywords and promotional text, the TestFlight beta description, and the groups "Dancemaxing Internal" and "Dancemaxing Public Beta". Still open: support, marketing and privacy URLs (they go in once the site is live on dancemaxing.com), the review contact phone, the feedback email.
 
 Checked against the app at Foundry motionmixapp main on 2026-11-11. If a feature changes, change this file in the same change.
 
-Domain: `bodybeat.dance` (picked 2026-11-11 after Mohamed turned down getbodybeat.com; not bought yet; no DNS record and the registry does not answer whois, so the registrar confirms it at purchase). `bodybeat.app`, `bodybeat.com` and `bodybeat.studio` belong to others; `bodybeat.io` and `bodybeat.ai` were free as fallbacks.
+Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains; today it shows a Squarespace "Coming Soon" page and has no email). Social: @dance.maxing on Instagram and TikTok.
 
 ## App information
 
 | Field | Value |
 |---|---|
-| Name (30) | Body Beat: Move to Music (24) |
+| Name (30) | Dancemaxing (11) |
 | Subtitle (30) | Your body plays the beat (24) |
 | Primary category | Music |
 | Secondary category | Entertainment |
 | Content rights | Does not contain, show or access third-party content. (The app reads the title of the song playing in Apple Music only to label a take on the phone; it does not play or show that content.) |
 | Age rating | 4+ (every questionnaire answer: None / No) |
-| Support URL | https://bodybeat.dance/support/ |
-| Marketing URL | https://bodybeat.dance/ |
-| Privacy policy URL | https://bodybeat.dance/privacy/ |
+| Support URL | https://dancemaxing.com/support/ |
+| Marketing URL | https://dancemaxing.com/ |
+| Privacy policy URL | https://dancemaxing.com/privacy/ |
 | Copyright | 2026 Mohamed Diomande |
 | Price | Free |
 
@@ -34,7 +34,7 @@ Domain: `bodybeat.dance` (picked 2026-11-11 after Mohamed turned down getbodybea
 
 **Description (4000)**
 
-> Body Beat turns your movement into music.
+> Dancemaxing turns your movement into music.
 >
 > Prop your iPhone up, step back and start moving. The camera reads your body and the beat follows you. No buttons while you dance.
 >
@@ -60,9 +60,7 @@ Domain: `bodybeat.dance` (picked 2026-11-11 after Mohamed turned down getbodybea
 
 **Keywords (100)**
 
-> dance,music maker,camera,movement,groove,dj,rhythm,workout,choreography,freestyle,motion,dancing (96)
-
-"Body", "beat" and "music" are already in the name, so they are not repeated here.
+> music,beat,body,dance music,camera,movement,groove,dj,rhythm,workout,choreography,freestyle,motion (98)
 
 **What's New (beta 1 / 1.0)**
 
@@ -74,7 +72,7 @@ Domain: `bodybeat.dance` (picked 2026-11-11 after Mohamed turned down getbodybea
 - Contact: Mohamed Diomande, email and a **real phone number** (the one on file today, 718-555-5555, is a placeholder).
 - Notes:
 
-> Body Beat needs no account. To test: open the app, go through the short intro (pick a genre, tap Play), allow Camera and Microphone, then stand 2 to 3 meters from the phone so your whole body is in view and move. Raise both arms or bounce and the music changes. Tap record to record a take, stop it, then open the Library to play it back and tap Save to Photos. Motion, Photos (add only), Speech Recognition and Apple Music are asked for only when a feature uses them. The app makes no network requests of its own.
+> Dancemaxing needs no account. To test: open the app, go through the short intro (pick a genre, tap Play), allow Camera and Microphone, then stand 2 to 3 meters from the phone so your whole body is in view and move. Raise both arms or bounce and the music changes. Tap record to record a take, stop it, then open the Library to play it back and tap Save to Photos. Motion, Photos (add only), Speech Recognition and Apple Music are asked for only when a feature uses them. The app makes no network requests of its own.
 
 ## App Privacy (nutrition label)
 
@@ -98,7 +96,7 @@ Still to confirm before the label is final: the device pass in `docs/PUBLIC-BETA
 
 **Beta App Description (4000)**, replaces the multi-device text on file today:
 
-> Body Beat turns your movement into music on one iPhone. Prop the phone up, step back, pick a sound and move: wave to sweep the filter, raise your arms to build energy, bounce to drive the tempo, punch to drop the beat. Record a take, play it back in the Library and save it to Photos.
+> Dancemaxing turns your movement into music on one iPhone. Prop the phone up, step back, pick a sound and move: wave to sweep the filter, raise your arms to build energy, bounce to drive the tempo, punch to drop the beat. Record a take, play it back in the Library and save it to Photos.
 >
 > This is the first public beta. It is built for one phone and no account.
 
@@ -109,14 +107,14 @@ Still to confirm before the label is final: the device pass in `docs/PUBLIC-BETA
 > 3. Try a Bluetooth speaker or headphones.
 > 4. Tell us your iPhone model when something breaks. Screenshot in the app to send feedback.
 
-**Feedback email**: the address testers' feedback goes to (not set on the Body Beat record yet; use support@bodybeat.dance once the domain's email forwarding is set up).
+**Feedback email**: the address testers' feedback goes to (not set on the Dancemaxing record yet; use support@dancemaxing.com once the domain's email forwarding is set up).
 
-**Marketing URL**: https://bodybeat.dance/ . **Privacy policy URL**: https://bodybeat.dance/privacy/
+**Marketing URL**: https://dancemaxing.com/ . **Privacy policy URL**: https://dancemaxing.com/privacy/
 
-**Groups** (on the Body Beat record, both made 2026-11-11)
+**Groups** (on the Dancemaxing record, both made 2026-11-11)
 
-- "Body Beat Internal": Mohamed's own devices, every build.
-- "Body Beat Public Beta": external. Turn the public link on (limit 100 to start) once the first build is in it; that first build goes through Beta App Review (usually under a day).
+- "Dancemaxing Internal": Mohamed's own devices, every build.
+- "Dancemaxing Public Beta": external. Turn the public link on (limit 100 to start) once the first build is in it; that first build goes through Beta App Review (usually under a day).
 
 The old "MotionMix Public Beta" group on the studio record had a public link serving studio build 28. On 2026-11-11 build 28 was removed from it and its public link turned off, so the studio record is internal only.
 
