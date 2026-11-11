@@ -1,6 +1,6 @@
-# Body Beat site
+# Dancemaxing site
 
-The public website for Body Beat, the single-phone app built from the MotionMixApp repo (target `MotionMix`, `PUBLIC_BUILD`). MotionMix is the studio's own name; Body Beat is what the public sees. (The repo is still named kinebeat-site after the name tried first on 2026-11-11.)
+The public website for Dancemaxing, the single-phone app built from the MotionMixApp repo (target `MotionMix`, `PUBLIC_BUILD`). MotionMix is the studio's own name; Dancemaxing is what the public sees. (The repo is still named kinebeat-site after the first name tried on 2026-11-11.)
 
 - `index.html`: landing page
 - `support/`: support page (the store's Support URL)
@@ -8,7 +8,7 @@ The public website for Body Beat, the single-phone app built from the MotionMixA
 - `store/LISTING.md`: store and beta text, privacy label answers, review notes
 - `assets/`: stylesheet and icons (the icon is the app's own AppIcon.png)
 
-Static files, no build step. Serve the folder as is. Domain: `bodybeat.dance` (not bought yet). Serve it over HTTPS.
+Static files, no build step. Serve the folder as is. Domain: `dancemaxing.com` (Mohamed's, at Squarespace Domains). Serve it over HTTPS.
 
 Preview locally: `python3 -m http.server 8977 --directory .` then open http://127.0.0.1:8977/.
 
