@@ -4,11 +4,11 @@ Dancemaxing is the public, single-phone app (target `MotionMix` with `PUBLIC_BUI
 
 The record: **6833654485 "Dancemaxing"**, created 2026-11-11. Bundle id `com.diomande.dancemaxing`, SKU `dancemaxing-2026`, primary language English (U.S.). Names tried and dropped the same day: Kinebeat, then Body Beat (record 6833649973 "Body Beat: Move to Music", nothing uploaded; Mohamed can remove it in App Store Connect). "BodyBeat by Diomande" (6760225743) is an older, separate app and is left alone.
 
-Already set on the record through the API on 2026-11-11: categories, subtitle, content rights, age rating, copyright, version 1.0 description, keywords and promotional text, the TestFlight beta description, and the groups "Dancemaxing Internal" and "Dancemaxing Public Beta". Still open: support, marketing and privacy URLs (they go in once the site is live on dancemaxing.com), the review contact phone, the feedback email.
+Already set on the record through the API on 2026-11-11: categories, subtitle, content rights, age rating, copyright, version 1.0 description, keywords and promotional text, the TestFlight beta description, the support, marketing and privacy URLs, the review contact (his own phone number), the feedback email (support@dancemaxing.com, which forwards to his inbox), and the groups "Dancemaxing Internal" and "Dancemaxing Public Beta". The text on the record is still the 2026-11-11 text. The text in this file was rewritten on 2026-11-12 for the app as it is now (a sound pack, the body mix, camera mode); `asc_external_beta_dm.py text <build>` puts the TestFlight parts on the record, and the version 1.0 text goes on before a store submission.
 
-Checked against the app at Foundry motionmixapp main on 2026-11-11. If a feature changes, change this file in the same change.
+Checked against the app at Foundry motionmixapp main b814116 on 2026-11-12 (internal build 139.102). If a feature changes, change this file in the same change.
 
-Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains; today it shows a Squarespace "Coming Soon" page and has no email). Social: @dance.maxing on Instagram and TikTok.
+Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains), live over HTTPS on Vercel since 2026-11-11. support@dancemaxing.com forwards to his inbox. Social: @dance.maxing on Instagram and TikTok.
 
 ## App information
 
@@ -30,7 +30,7 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains; toda
 
 **Promotional text (170)**
 
-> Stand in front of your iPhone and move. Wave, raise your arms, bounce, punch: the music answers right away. Record the take and keep it. (136)
+> Stand in front of your iPhone and move. Move and the sound opens up. Stop and the drums drop. Raise a hand and play the melody. Record the take and keep it. (156)
 
 **Description (4000)**
 
@@ -38,17 +38,15 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains; toda
 >
 > Prop your iPhone up, step back and start moving. The camera reads your body and the beat follows you. No buttons while you dance.
 >
-> FOUR MOVES RUN THE MUSIC
-> Wave to sweep the filter.
-> Raise your arms to build the energy.
-> Bounce to drive the tempo.
-> Punch to drop the beat.
->
-> SIX SOUNDS
-> House, Techno, Ambient, Jazz, Hip Hop and Afrobeat. Switch any time while you move.
+> YOUR BODY RUNS THE MUSIC
+> Move and the sound opens up.
+> Stop and the drums drop out.
+> Raise a hand and it plays the melody.
+> Hit the air for a clap or a crash.
+> Go bigger and the music goes with you.
 >
 > RECORD THE TAKE
-> Record video and sound together. Every take lands in your Library on the phone. Save the ones you like to Photos and share them from there.
+> Press record and the app films you. It cuts the take to the music, pulls stills of the poses you landed and saves it all to Photos. The music you made is kept in My Music.
 >
 > VOICE NOTES
 > Talk over a take to remember what you were going for. Turn on transcription to read them back.
@@ -64,15 +62,15 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains; toda
 
 **What's New (beta 1 / 1.0)**
 
-> First release. Move to make music, record takes, save them to Photos.
+> First release. Move to make music, record a take, get the cut in Photos.
 
 ## App Review information
 
 - Sign-in required: No.
-- Contact: Mohamed Diomande, email and a **real phone number** (the one on file today, 718-555-5555, is a placeholder).
+- Contact: Mohamed Diomande, his email and his own phone number (set on the record 2026-11-11).
 - Notes:
 
-> Dancemaxing needs no account. To test: open the app, go through the short intro (pick a genre, tap Play), allow Camera and Microphone, then stand 2 to 3 meters from the phone so your whole body is in view and move. Raise both arms or bounce and the music changes. Tap record to record a take, stop it, then open the Library to play it back and tap Save to Photos. Motion, Photos (add only), Speech Recognition and Apple Music are asked for only when a feature uses them. The app makes no network requests of its own.
+> Dancemaxing needs no account. To test: open the app, go through the short intro and tap Play, allow Camera and Microphone, then stand 2 to 3 meters from the phone so your whole body is in view and move. Moving opens up the sound, standing still takes the drums out, and a raised hand plays notes. Tap record to film a take and tap it again to stop: the app cuts the take to the music and saves it to Photos (add only). Motion, Speech Recognition and Apple Music are asked for only when a feature uses them. The app makes no network requests of its own.
 
 ## App Privacy (nutrition label)
 
@@ -96,18 +94,23 @@ Still to confirm before the label is final: the device pass in `docs/PUBLIC-BETA
 
 **Beta App Description (4000)**, replaces the multi-device text on file today:
 
-> Dancemaxing turns your movement into music on one iPhone. Prop the phone up, step back, pick a sound and move: wave to sweep the filter, raise your arms to build energy, bounce to drive the tempo, punch to drop the beat. Record a take, play it back in the Library and save it to Photos.
+> Dancemaxing turns your movement into music on one iPhone. Prop the phone up, step back and move.
 >
-> This is the first public beta. It is built for one phone and no account.
+> Moving opens up the sound. Stop and the drums drop out. Raise a hand and it plays the melody. Hit the air for a clap or a crash.
+>
+> Press record and the app films you, cuts the take to the music and saves it to Photos.
+>
+> This is the first public beta. One phone, no account.
 
 **What to Test**
 
-> 1. Go through the intro, pick a genre, tap Play and move. Does the music follow you? Which move felt off?
-> 2. Record a take of at least a minute. Does it play back in the Library with sound? Save it to Photos.
-> 3. Try a Bluetooth speaker or headphones.
-> 4. Tell us your iPhone model when something breaks. Screenshot in the app to send feedback.
+> 1. Go through the intro, tap Play and move. Does the music follow you? What felt off?
+> 2. Stop, then move again. Raise a hand. Hit the air. Did you hear each one?
+> 3. Record a take of at least a minute. Did the cut land in Photos with sound?
+> 4. Try it with a Bluetooth speaker.
+> 5. Tell us your iPhone model when something breaks. Take a screenshot in the app to send feedback.
 
-**Feedback email**: the address testers' feedback goes to (not set on the Dancemaxing record yet; use support@dancemaxing.com once the domain's email forwarding is set up).
+**Feedback email**: support@dancemaxing.com (set on the record 2026-11-11; it forwards to his inbox).
 
 **Marketing URL**: https://dancemaxing.com/ . **Privacy policy URL**: https://dancemaxing.com/privacy/
 
@@ -126,3 +129,9 @@ Required for the App Store page (not for TestFlight). The public target is unive
 - iPad 13" display: 2064 x 2752 portrait. 3 to 10 images.
 
 Taken from the public Debug build on a Mac5 simulator, real screens only. See `store/screenshots/README.md`.
+
+State on 2026-11-12:
+
+- The intro pictures from 2026-11-11 (Mac5 `mmx-public/shots-6bd1065/`) show the old intro: the synth's four moves and a page of six genres. The intro was rewritten for the pack on 2026-11-12 (four moves the pack answers, then a page on setting the phone up), so those pictures are retaken from the first build that carries it.
+- The perform screen cannot be pictured in a simulator, which has no camera. It is taken from a real phone while someone dances: `store-shots-phone.sh` (release lane scripts) opens the app on the phone and saves its screen every 2 seconds. The 16 Pro Max screen is 1320 x 2868, the size the 6.9" slot takes, so a kept frame needs no resizing.
+- The iPad slot takes the intro pictures alone; three is the minimum.
