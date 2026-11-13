@@ -6,7 +6,7 @@
 
 import { timingSafeEqual, createHash } from "node:crypto";
 
-const COLUMNS = ["id", "created_at", "email", "handle", "source", "signups", "wave", "invited_at", "status", "note"];
+const COLUMNS = ["id", "created_at", "email", "handle", "role", "make", "source", "signups", "wave", "invited_at", "status", "note"];
 
 function same(a, b) {
   const x = createHash("sha256").update(a).digest();

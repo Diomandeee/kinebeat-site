@@ -6,7 +6,7 @@ dancemaxing.waitlist. This tool talks to it through the Supabase Management API 
 token in ~/.supabase/access-token (or $SUPABASE_ACCESS_TOKEN), so no database key is needed on
 this Mac. Everything reads production rows unless --env says otherwise.
 
-    tools/waitlist.py count                      how many are waiting, by wave
+    tools/waitlist.py count                      how many are waiting, by wave, and who they are
     tools/waitlist.py list [--limit 50]          newest first
     tools/waitlist.py csv [--out list.csv]       full export (stdout without --out)
     tools/waitlist.py wave 1 --first 50          put the 50 earliest waiting people in wave 1
@@ -29,7 +29,7 @@ import urllib.request
 
 REF = os.environ.get("DM_WAITLIST_PROJECT", "hlwdbwounhtqzpsrcult")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-COLUMNS = ["id", "created_at", "email", "handle", "source", "signups", "wave", "invited_at", "status", "note", "env"]
+COLUMNS = ["id", "created_at", "email", "handle", "role", "make", "source", "signups", "wave", "invited_at", "status", "note", "env"]
 
 
 def token():
@@ -97,11 +97,16 @@ def main():
         for r in sql(f"select coalesce(wave::text, '-') as wave, status, count(*) as n from dancemaxing.waitlist "
                      f"where env = {env} group by 1, 2 order by 1, 2"):
             print(f"wave {r['wave']:>3}  {r['status']:<8} {r['n']}")
+        for r in sql(f"select coalesce(role, '-') as role, count(*) as n from dancemaxing.waitlist "
+                     f"where env = {env} and status <> 'removed' group by 1 order by 2 desc"):
+            print(f"  {r['role']:<8} {r['n']}")
         total = sql(f"select count(*) as n from dancemaxing.waitlist where env = {env} and status <> 'removed'")[0]["n"]
         print(f"total ({a.env}, not removed): {total}")
     elif a.cmd == "list":
         for r in rows(a.env, a.limit):
-            print(f"{r['created_at'][:16]}  {r['email']:<36} @{r['handle'] or '':<20} wave {r['wave'] or '-':<3} {r['status']}")
+            print(f"{r['created_at'][:16]}  {r['email']:<36} @{r['handle'] or '':<20} {r['role'] or '-':<8} wave {r['wave'] or '-':<3} {r['status']}")
+            if r.get("make"):
+                print(f"{'':18}  makes: {r['make']}")
     elif a.cmd == "csv":
         buf = io.StringIO() if not a.out else open(a.out, "w", newline="")
         w = csv.DictWriter(buf, fieldnames=COLUMNS)

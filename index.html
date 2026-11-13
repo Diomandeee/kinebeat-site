@@ -29,30 +29,40 @@
 <main>
   <div class="wrap hero">
     <div>
-      <p class="label rise">iPhone app &middot; beta opens in waves</p>
+      <p class="label rise">iPhone app &middot; early access</p>
       <h1 class="rise d1">Move.<span class="follow">The music follows.</span></h1>
-      <p class="lede rise d2">Dance in front of your phone and your body plays the music. Every session comes out different, and what you made saves to My Music.</p>
+      <p class="lede rise d2">My body plays the music. Yours can too. Dance in front of your phone and every session comes out different. The music you make is yours.</p>
 
-      <!-- The beta link is not on this page. Waves go out by email from the list (tools/waitlist.py).
+      <!-- No beta link and no date on this page. People are let in by email from the list (tools/waitlist.py).
            BETA_LINK: only Mohamed's word puts a public link here. -->
       <form class="join rise d3" id="join" action="/api/waitlist" method="post" novalidate>
-        <p class="label join-title" id="join-title">Get on the beta list</p>
+        <p class="label join-title" id="join-title">Get early access</p>
         <div class="join-row">
           <label class="sr" for="join-email">Email</label>
           <input id="join-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="you@email.com" aria-describedby="join-note join-error">
-          <button class="btn" type="submit" id="join-go"><span class="dot"></span>Join the waitlist</button>
         </div>
         <label class="sr" for="join-handle">Instagram or TikTok handle, optional</label>
-        <input id="join-handle" name="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="@ your IG or TikTok (optional)" aria-describedby="join-note">
+        <input id="join-handle" class="join-field" name="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="@ your IG or TikTok (optional)" aria-describedby="join-note">
+        <fieldset class="join-roles">
+          <legend>I'm a <span>(optional)</span></legend>
+          <label><input type="radio" name="role" value="dancer"><span>Dancer</span></label>
+          <label><input type="radio" name="role" value="fitness"><span>Fitness</span></label>
+          <label><input type="radio" name="role" value="creator"><span>Creator</span></label>
+          <label><input type="radio" name="role" value="studio"><span>Studio or gym</span></label>
+          <label><input type="radio" name="role" value="curious"><span>Just curious</span></label>
+        </fieldset>
+        <label class="sr" for="join-make">What would you make with it? Optional</label>
+        <input id="join-make" class="join-field" name="make" type="text" autocomplete="off" maxlength="280" placeholder="What would you make with it? (optional)">
         <!-- honeypot: people never see this field -->
         <div class="hp" aria-hidden="true"><label for="join-company">Company</label><input id="join-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
         <p class="join-error" id="join-error" role="alert" hidden></p>
-        <p class="join-note" id="join-note">One email when your spot in the beta opens. No spam, never sold. <a href="/privacy/#waitlist">What we keep</a></p>
+        <button class="btn join-go" type="submit" id="join-go"><span class="dot"></span>Join the list</button>
+        <p class="join-note" id="join-note">No date yet. One email from me when it's your turn. No spam, never sold. <a href="/privacy/#waitlist">What's kept</a></p>
       </form>
       <div class="joined" id="joined" tabindex="-1" hidden>
         <p class="label">You're on the list</p>
         <h2>See you on the floor.</h2>
-        <p>When your wave opens you get one email with the beta link. Till then, follow <a href="https://www.instagram.com/dance.maxing/">@dance.maxing</a> to see what people are making.</p>
+        <p>No date yet. When it's your turn you get one email from me. Till then, follow <a href="https://www.instagram.com/dance.maxing/">@dance.maxing</a> to see what I'm making with it.</p>
       </div>
     </div>
 
@@ -121,9 +131,9 @@
       <p class="label">Straight answers</p>
       <h2>Yours, on your phone.</h2>
       <div class="facts">
-        <div class="fact"><h3>No account</h3><p>Open the app and play. There is nothing to sign up for in it. The waitlist only needs an email to send you the beta.</p></div>
+        <div class="fact"><h3>No account</h3><p>Open the app and play. There is nothing to sign up for in it. The early access list only needs an email.</p></div>
         <div class="fact"><h3>Stays on the phone</h3><p>The camera is read on the phone. Your takes are saved on the phone. Nothing is sent to us.</p></div>
-        <div class="fact"><h3>Free beta, in waves</h3><p>The beta runs on Apple's TestFlight. We let people in a wave at a time. Join the list, then tell us what breaks and what you want next.</p></div>
+        <div class="fact"><h3>Early access, a few at a time</h3><p>No date yet. I'm letting people in a few at a time, free, through Apple's TestFlight. Get on the list, then tell me what breaks and what you want next.</p></div>
       </div>
     </div>
   </section>

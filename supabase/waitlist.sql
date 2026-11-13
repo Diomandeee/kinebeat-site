@@ -39,6 +39,12 @@ create table if not exists dancemaxing.waitlist (
 );
 alter table dancemaxing.waitlist enable row level security;   -- no policies: only service_role and the owner
 
+-- Two optional questions (added 2026-11-13): who they are, and what they would make with it.
+alter table dancemaxing.waitlist add column if not exists role text
+  check (role is null or role in ('dancer', 'fitness', 'creator', 'studio', 'curious'));
+alter table dancemaxing.waitlist add column if not exists make text
+  check (make is null or char_length(make) <= 280);
+
 -- One row per attempt, keyed by a salted hash of the IP (never the IP itself). Kept 2 days.
 create table if not exists dancemaxing.waitlist_attempts (
   id       bigint generated always as identity primary key,
@@ -53,12 +59,15 @@ revoke all on all tables in schema dancemaxing from public, anon, authenticated;
 grant select, insert, update, delete on all tables in schema dancemaxing to service_role;
 
 -- The only door in. Returns {"status": "joined" | "already" | "rate_limited" | "invalid"}.
+drop function if exists public.dancemaxing_waitlist_join(text, text, text, text, text);
 create or replace function public.dancemaxing_waitlist_join(
   p_email   text,
   p_handle  text,
   p_source  text,
   p_ip_hash text,
-  p_env     text default 'production'
+  p_env     text default 'production',
+  p_role    text default null,
+  p_make    text default null
 ) returns jsonb
 language plpgsql
 security definer
@@ -70,6 +79,8 @@ declare
   v_handle text := lower(btrim(coalesce(p_handle, '')));
   v_source text := nullif(left(regexp_replace(lower(coalesce(p_source, '')), '[^a-z0-9._-]', '', 'g'), 40), '');
   v_env    text := coalesce(nullif(p_env, ''), 'production');
+  v_role   text := nullif(lower(btrim(coalesce(p_role, ''))), '');
+  v_make   text := nullif(btrim(regexp_replace(coalesce(p_make, ''), '[[:cntrl:]]+', ' ', 'g')), '');
   v_recent integer;
   v_flood  integer;
   v_new    boolean;
@@ -106,11 +117,20 @@ begin
     return jsonb_build_object('status', 'invalid', 'field', 'handle');
   end if;
 
-  insert into dancemaxing.waitlist as w (env, email, email_norm, handle, source)
-    values (v_env, v_email, v_norm, v_handle, v_source)
+  if v_role is not null and v_role not in ('dancer', 'fitness', 'creator', 'studio', 'curious') then
+    return jsonb_build_object('status', 'invalid', 'field', 'role');
+  end if;
+  if v_make is not null and char_length(v_make) > 280 then
+    v_make := left(v_make, 280);
+  end if;
+
+  insert into dancemaxing.waitlist as w (env, email, email_norm, handle, source, role, make)
+    values (v_env, v_email, v_norm, v_handle, v_source, v_role, v_make)
   on conflict (env, email_norm) do update
     set signups    = w.signups + 1,
         handle     = coalesce(excluded.handle, w.handle),
+        role       = coalesce(excluded.role, w.role),
+        make       = coalesce(excluded.make, w.make),
         updated_at = now()
   returning (xmax = 0) into v_new;
 
@@ -118,15 +138,16 @@ begin
 end;
 $$;
 
-revoke all on function public.dancemaxing_waitlist_join(text, text, text, text, text) from public, anon, authenticated;
-grant execute on function public.dancemaxing_waitlist_join(text, text, text, text, text) to service_role;
+revoke all on function public.dancemaxing_waitlist_join(text, text, text, text, text, text, text) from public, anon, authenticated;
+grant execute on function public.dancemaxing_waitlist_join(text, text, text, text, text, text, text) to service_role;
 
-comment on table dancemaxing.waitlist is 'Dancemaxing waitlist from dancemaxing.com. Email and optional IG/TikTok handle, kept to send the TestFlight invite in waves. See privacy page.';
+comment on table dancemaxing.waitlist is 'Dancemaxing early access list from dancemaxing.com. Email, optional IG/TikTok handle, optional role and what they would make; kept to invite people in waves. See privacy page.';
 
 -- Read side for the site's admin export (api/waitlist-export.js). service_role only.
+drop function if exists public.dancemaxing_waitlist_export(text);
 create or replace function public.dancemaxing_waitlist_export(p_env text default 'production')
 returns table (
-  id bigint, created_at timestamptz, email text, handle text, source text, signups integer,
+  id bigint, created_at timestamptz, email text, handle text, role text, make text, source text, signups integer,
   wave integer, invited_at timestamptz, status text, note text
 )
 language sql
@@ -134,7 +155,7 @@ security definer
 set search_path = ''
 stable
 as $$
-  select id, created_at, email, handle, source, signups, wave, invited_at, status, note
+  select id, created_at, email, handle, role, make, source, signups, wave, invited_at, status, note
   from dancemaxing.waitlist where env = p_env order by created_at asc;
 $$;
 revoke all on function public.dancemaxing_waitlist_export(text) from public, anon, authenticated;
