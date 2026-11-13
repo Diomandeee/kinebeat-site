@@ -6,7 +6,7 @@
   var opened = Date.now();
   var email = document.getElementById("join-email");
   var handle = document.getElementById("join-handle");
-  var company = document.getElementById("join-company");
+  var trap = document.getElementById("join-url2");
   var go = document.getElementById("join-go");
   var err = document.getElementById("join-error");
   var done = document.getElementById("joined");
@@ -20,6 +20,7 @@
     handle: "That handle doesn't look right. Letters, numbers, dots and underscores.",
     role: "Pick one of the options, or leave it blank.",
     rate_limited: "Too many tries from here. Give it an hour.",
+    busy: "Lots of people signing up right now. Try again in a few minutes.",
     network: "Couldn't reach us. Check your connection and try again.",
     other: "Something broke on our side. Try again in a minute."
   };
@@ -53,7 +54,7 @@
         role: (form.querySelector('input[name="role"]:checked') || {}).value || "",
         make: (document.getElementById("join-make") || {}).value ? document.getElementById("join-make").value.trim().slice(0, 280) : "",
         source: source,
-        company: company.value,
+        contact_url_2: trap ? trap.value : "",
         elapsed: Date.now() - opened
       })
     }).then(function (r) {
@@ -66,6 +67,7 @@
         return;
       }
       if (res.status === 429) show("rate_limited");
+      else if (res.status === 503 && res.body.error === "busy") show("busy");
       else if (res.status === 400 && res.body.field) show(res.body.field);
       else show("other");
     }).catch(function () {
