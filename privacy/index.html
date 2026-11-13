@@ -40,11 +40,12 @@
     <h2 id="account">If you sign in with Apple</h2>
     <p>Dancemaxing works without an account, and nothing in the app needs one. If you choose Sign in with Apple, we keep:</p>
     <ul>
-      <li><strong>Your account.</strong> The email Apple shares with us, which can be a private relay address.</li>
+      <li><strong>Your account.</strong> What Apple sends when you sign in: an ID for you that Apple makes for Dancemaxing, the email Apple shares with us (which can be a private relay address), and whether that email is verified. Also when you last signed in.</li>
       <li><strong>A copy of your profile.</strong> Your name and when you last changed it, the date you started, your count of takes and minutes danced, and the days you danced (the dates only, up to the last 400).</li>
+      <li><strong>Your sign-in session, while you are signed in.</strong> The internet address and device type your phone signed in from, kept to keep you signed in. Signing out removes it. Supabase also keeps sign-in requests, with the same two details, in its own logs for a short time.</li>
     </ul>
-    <p>We keep it so your profile comes back on a new phone. We never receive your videos, music, takes or movement. Accounts are stored with our database provider, Supabase, in the United States.</p>
-    <p>You can delete the account in the app at Profile, Account, Delete account. It is removed from our server at once.</p>
+    <p>We keep it so your profile comes back on a new phone. We never receive your videos, music, takes or movement, and no advertising ID, device ID or location. Accounts are stored with our database provider, Supabase, in the United States.</p>
+    <p>You can delete the account in the app at Profile, Account, Delete account. The account, its profile and its sessions are removed from our server at once. To also stop using Sign in with Apple with Dancemaxing, open the iPhone Settings app, tap your name, then Sign in with Apple.</p>
 
     <h2 id="waitlist">The waitlist on this site</h2>
     <p>If you join the waitlist on dancemaxing.com, we keep:</p>
