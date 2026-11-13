@@ -77,21 +77,4 @@
       form.classList.remove("busy");
     });
   });
-
-  // The hero film: pause it when it is off screen, and never autoplay for reduced motion.
-  var film = document.querySelector(".stage video.film");
-  if (film) {
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { film.removeAttribute("autoplay"); film.pause(); }
-    film.addEventListener("loadeddata", function () { film.classList.add("ready"); });
-    film.addEventListener("error", function () { film.remove(); }, true);
-    if (!reduce && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
-          else film.pause();
-        });
-      }).observe(film);
-    }
-  }
 })();

@@ -6,7 +6,7 @@ The public website for Dancemaxing, the single-phone app built from the MotionMi
 - `support/`: support page (the store's Support URL)
 - `privacy/`: privacy policy (the store's Privacy Policy URL)
 - `store/LISTING.md`: store and beta text, privacy label answers, review notes
-- `assets/`: stylesheet, the waitlist form script (`join.js`) and `MEDIA.txt`, the list of binary media (icons, hero film, poster) kept on the origin branch `assets/dancemaxing-site-media`
+- `assets/`: `site.css` (support, privacy, admin), the one-screen home's `home.css` and `home.js` (tabs, the phone's glide, the LumeWorld room behind it, the beat read from the take's clock), the waitlist form script (`join.js`) and `MEDIA.txt`, the list of binary media (icons; `take.mp4`, the 11-12 Fluid take with its music; `world.mp4`, his LumeWorld body from 11-13; their posters) kept on the origin branch `assets/dancemaxing-site-media`
 - `api/waitlist.js`: the waitlist form's endpoint (Vercel function). `api/waitlist-export.js`: CSV export, off until `WAITLIST_ADMIN_TOKEN` is set; `admin/` is its page
 - `supabase/waitlist.sql`: the waitlist store (Supabase project Brews With Beats, schema `dancemaxing`)
 - `tools/waitlist.py`: count, list, export CSV, put people in waves (uses the Supabase CLI token, no database key)

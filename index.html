@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dancemaxing: move and the music follows</title>
-<meta name="description" content="Dance in front of your iPhone and your body plays the music. Every session comes out different. Join the waitlist for the Dancemaxing beta.">
+<meta name="description" content="Dance in front of your iPhone and your body plays the music. Every session comes out different. Join the early access list.">
 <meta property="og:title" content="Dancemaxing">
-<meta property="og:description" content="Dance and your body plays the music. Join the beta waitlist.">
+<meta property="og:description" content="Dance and your body plays the music. Join the early access list.">
 <meta property="og:image" content="/assets/icon-1024.png">
 <meta name="theme-color" content="#0a0814">
 <link rel="icon" href="/assets/favicon.png">
@@ -14,137 +14,141 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/home.css">
 </head>
 <body>
-<header class="wrap top">
-  <a class="brand" href="/"><img src="/assets/apple-touch-icon.png" alt="">Dancemaxing</a>
-  <nav>
-    <a class="hide-sm" href="#how">How it works</a>
+<!-- One screen, no page scroll. The tab bar swaps the stage in place and the phone keeps playing the take the
+     whole time, gliding to its new spot. Without JavaScript every part shows, one under the other. -->
+<div class="app" id="app" data-tab="home">
+
+<!-- The room behind the phone: Mohamed's body in LumeWorld (recorded 11-13 15:38), his contour throwing light.
+     It sits centred on the phone and follows it between tabs, so the light seems to spill out of the phone. -->
+<div class="world" id="world" aria-hidden="true">
+  <video id="world-film" autoplay muted loop playsinline preload="auto" poster="/assets/world-poster.jpg" disablepictureinpicture>
+    <source src="/assets/world.mp4" type="video/mp4">
+  </video>
+</div>
+
+<header class="top">
+  <a class="brand" href="/" data-go="home"><img src="/assets/apple-touch-icon.png" alt="">Dancemaxing</a>
+  <nav class="links" aria-label="More">
     <a href="/support/">Support</a>
     <a href="/privacy/">Privacy</a>
+    <a class="hide-sm" href="https://www.instagram.com/dance.maxing/" rel="me">Instagram</a>
+    <a class="hide-sm" href="https://www.tiktok.com/@dance.maxing" rel="me">TikTok</a>
   </nav>
 </header>
 
-<main>
-  <div class="wrap hero">
-    <div>
-      <p class="label rise">iPhone app &middot; early access</p>
-      <h1 class="rise d1">Move.<span class="follow">The music follows.</span></h1>
-      <p class="lede rise d2">My body plays the music. Yours can too. Dance in front of your phone and every session comes out different. The music you make is yours.</p>
-
-      <!-- No beta link and no date on this page. People are let in by email from the list (tools/waitlist.py).
-           BETA_LINK: only Mohamed's word puts a public link here. -->
-      <form class="join rise d3" id="join" action="/api/waitlist" method="post" novalidate>
-        <p class="label join-title" id="join-title">Get early access</p>
-        <div class="join-row">
-          <label class="sr" for="join-email">Email</label>
-          <input id="join-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="you@email.com" aria-describedby="join-note join-error">
-        </div>
-        <label class="sr" for="join-handle">Instagram or TikTok handle, optional</label>
-        <input id="join-handle" class="join-field" name="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="@ your IG or TikTok (optional)" aria-describedby="join-note">
-        <fieldset class="join-roles">
-          <legend>I'm a <span>(optional)</span></legend>
-          <label><input type="radio" name="role" value="dancer"><span>Dancer</span></label>
-          <label><input type="radio" name="role" value="fitness"><span>Fitness</span></label>
-          <label><input type="radio" name="role" value="creator"><span>Creator</span></label>
-          <label><input type="radio" name="role" value="studio"><span>Studio or gym</span></label>
-          <label><input type="radio" name="role" value="curious"><span>Just curious</span></label>
-        </fieldset>
-        <label class="sr" for="join-make">What would you make with it? Optional</label>
-        <input id="join-make" class="join-field" name="make" type="text" autocomplete="off" maxlength="280" placeholder="What would you make with it? (optional)">
-        <!-- honeypot: people never see this field -->
-        <div class="hp" aria-hidden="true"><label for="join-url2">Leave this empty</label><input id="join-url2" name="contact_url_2" type="text" tabindex="-1" autocomplete="new-password"></div>
-        <p class="join-error" id="join-error" role="alert" hidden></p>
-        <button class="btn join-go" type="submit" id="join-go"><span class="dot"></span>Join the list</button>
-        <p class="join-note" id="join-note">No date yet. One email from me when it's your turn. No spam, never sold. <a href="/privacy/#waitlist">What's kept</a></p>
-      </form>
-      <div class="joined" id="joined" tabindex="-1" hidden>
-        <p class="label">You're on the list</p>
-        <h2>See you on the floor.</h2>
-        <p>No date yet. When it's your turn you get one email from me. Till then, follow <a href="https://www.instagram.com/dance.maxing/">@dance.maxing</a> to see what I'm making with it.</p>
+<main class="stage" id="stage">
+  <!-- The phone: the whole 11-12 take in the Fluid look, with the music it made. 9:16 at its own pixels,
+       never cropped. The ring around it lands on the take's own beat (124, first beat 0.435 s). -->
+  <div class="device-slot">
+    <div class="device" id="device">
+      <span class="ring" aria-hidden="true"></span>
+      <div class="screen">
+        <video class="film" id="film" autoplay muted loop playsinline preload="metadata" poster="/assets/take-poster.jpg" disablepictureinpicture aria-label="Mohamed dancing, the Fluid look, with the music his body made">
+          <source src="/assets/take.mp4" type="video/mp4">
+        </video>
+        <span class="cap" id="cap" aria-hidden="true">body &rarr; beat</span>
       </div>
-    </div>
-
-    <div class="stage rise d4" aria-hidden="true">
-      <!-- Hero loop: a real take from the app, the Fluid look. Vertical at its own pixels, never cropped.
-           The drawn figure underneath shows until the film loads, and stays for reduced motion. -->
-      <video class="film" autoplay muted loop playsinline preload="metadata" poster="/assets/hero-poster.jpg" disablepictureinpicture>
-        <source src="/assets/hero-loop.mp4" type="video/mp4">
-      </video>
-      <span class="label tag">body &rarr; beat</span>
-      <svg viewBox="0 0 400 500">
-        <path class="wave b" d="M10 430 C 70 380, 130 480, 200 430 S 330 380, 390 430"/>
-        <path class="wave" d="M10 455 C 70 405, 130 505, 200 455 S 330 405, 390 455"/>
-        <g class="body">
-          <circle class="joint" cx="200" cy="96" r="22" fill-opacity="0.18" stroke="var(--mint)" stroke-width="3"/>
-          <line class="bone" x1="200" y1="120" x2="200" y2="260"/>
-          <line class="bone" x1="160" y1="150" x2="240" y2="150"/>
-          <g class="arm-l"><line class="bone" x1="160" y1="150" x2="96" y2="214"/><circle class="joint" cx="96" cy="214" r="7"/></g>
-          <g class="arm-r"><line class="bone" x1="240" y1="150" x2="304" y2="214"/><circle class="joint" cx="304" cy="214" r="7"/></g>
-          <line class="bone" x1="200" y1="260" x2="164" y2="360"/>
-          <line class="bone" x1="200" y1="260" x2="236" y2="360"/>
-          <circle class="joint" cx="160" cy="150" r="6"/><circle class="joint" cx="240" cy="150" r="6"/>
-          <circle class="joint" cx="200" cy="260" r="6"/>
-          <circle class="joint" cx="164" cy="360" r="7"/><circle class="joint" cx="236" cy="360" r="7"/>
-        </g>
-      </svg>
-      <span class="readout">raise a hand &middot; melody plays</span>
     </div>
   </div>
 
-  <section class="block" id="how">
-    <div class="wrap">
-      <p class="label">Your body is the instrument</p>
-      <h2>Four moves run the music.</h2>
-      <p class="intro">No buttons while you dance. The camera sees the move and the music answers right away.</p>
-      <div class="moves">
-        <div class="move"><span class="n">01</span><div><h3>Move</h3><p>opens up the sound</p></div></div>
-        <div class="move"><span class="n">02</span><div><h3>Stop</h3><p>the drums drop out</p></div></div>
-        <div class="move"><span class="n">03</span><div><h3>Raise a hand</h3><p>plays the melody</p></div></div>
-        <div class="move"><span class="n">04</span><div><h3>Hit</h3><p>clap, stab, crash</p></div></div>
-      </div>
-      <div class="genres">
-        <span class="genre"><b>House</b>four on the floor, 124</span>
-        <span class="genre"><b>Never twice</b>every session comes out different</span>
-        <span class="genre"><b>Your theme</b>a song made from your moves</span>
-      </div>
-    </div>
+  <div class="home-l" data-panel="home">
+    <p class="label">iPhone app &middot; early access</p>
+    <h1><span class="h-move">Move.</span> <span class="h-follow">The music follows.</span></h1>
+  </div>
+  <div class="home-r" data-panel="home">
+    <p class="follow" aria-hidden="true">The music<br>follows.</p>
+    <p class="lede">My body plays the music. Yours can too. Every session comes out different, and the music you make is yours.</p>
+    <a class="btn" href="#join" data-go="join"><span class="dot"></span>Get early access</a>
+  </div>
+
+  <section class="panel" id="moves" data-panel="moves" aria-labelledby="moves-h">
+    <p class="label">Your body is the instrument</p>
+    <h2 id="moves-h">Four moves run the music.</h2>
+    <ol class="moves">
+      <li tabindex="0" data-cap="move &middot; the sound opens up"><span class="n">01</span><b>Move</b><i>opens up the sound</i></li>
+      <li tabindex="0" data-cap="stop &middot; the drums drop"><span class="n">02</span><b>Stop</b><i>the drums drop out</i></li>
+      <li tabindex="0" data-cap="raise a hand &middot; melody plays"><span class="n">03</span><b>Raise a hand</b><i>plays the melody</i></li>
+      <li tabindex="0" data-cap="hit &middot; clap"><span class="n">04</span><b>Hit</b><i>clap, stab, crash</i></li>
+    </ol>
+    <p class="aside">No buttons while you dance. House, four on the floor, 124. It never comes out the same twice, and &ldquo;Make my theme song&rdquo; turns what you danced most into a song.</p>
   </section>
 
-  <section class="block">
-    <div class="wrap split">
-      <div>
-        <p class="label">One phone</p>
-        <h2>Set it down. Step back. Play.</h2>
-      </div>
-      <ol class="steps">
-        <li><div><h3>Prop the phone up</h3><p>Lean it on something steady and turn the sound up. A speaker makes it hit harder.</p></div></li>
-        <li><div><h3>Tap play and move</h3><p>Step back until the camera sees all of you, and go.</p></div></li>
-        <li><div><h3>Record the take</h3><p>Press record and the app films you, cuts the take to the music and saves it to Photos.</p></div></li>
-      </ol>
-    </div>
+  <section class="panel" id="setup" data-panel="setup" aria-labelledby="setup-h">
+    <p class="label">One phone</p>
+    <h2 id="setup-h">Set it down. Step back. Play.</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><div><b>Prop the phone up</b><p>Lean it on something steady and turn the sound up. A speaker makes it hit harder.</p></div></li>
+      <li><span class="n">02</span><div><b>Tap play and move</b><p>Step back until the camera sees all of you, and go.</p></div></li>
+      <li><span class="n">03</span><div><b>Record the take</b><p>The app films you, cuts the take to the music and saves it to Photos.</p></div></li>
+    </ol>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <p class="label">Straight answers</p>
-      <h2>Yours, on your phone.</h2>
-      <div class="facts">
-        <div class="fact"><h3>No account</h3><p>Open the app and play. There is nothing to sign up for in it. The early access list only needs an email.</p></div>
-        <div class="fact"><h3>Stays on the phone</h3><p>The camera is read on the phone. Your takes and your music are saved on the phone. They are never sent to us.</p></div>
-        <div class="fact"><h3>Early access, a few at a time</h3><p>No date yet. I'm letting people in a few at a time, free, through Apple's TestFlight. Get on the list, then tell me what breaks and what you want next.</p></div>
+  <section class="panel" id="yours" data-panel="yours" aria-labelledby="yours-h">
+    <p class="label">Straight answers</p>
+    <h2 id="yours-h">Yours, on your phone.</h2>
+    <dl class="facts">
+      <div><dt>No account</dt><dd>Open the app and play. There is nothing to sign up for in it. The list only needs an email.</dd></div>
+      <div><dt>Never sent to us</dt><dd>The camera is read on the phone. Your takes and your music are saved there. <a href="/privacy/">What's kept</a></dd></div>
+      <div><dt>A few at a time</dt><dd>No date yet. I'm letting people in a few at a time, free, through Apple's TestFlight. Tell me what breaks.</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel" id="join-panel" data-panel="join" aria-labelledby="join-title">
+    <!-- No beta link and no date on this page. People are let in by email from the list (tools/waitlist.py).
+         BETA_LINK: only Mohamed's word puts a public link here. -->
+    <form class="join" id="join" action="/api/waitlist" method="post" novalidate>
+      <p class="label join-kicker">Early access</p>
+      <h2 id="join-title">Get on the list.</h2>
+      <div class="join-row">
+        <label class="sr" for="join-email">Email</label>
+        <input id="join-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="you@email.com" aria-describedby="join-note join-error">
       </div>
+      <label class="sr" for="join-handle">Instagram or TikTok handle, optional</label>
+      <input id="join-handle" class="join-field" name="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="@ your IG or TikTok (optional)" aria-describedby="join-note">
+      <fieldset class="join-roles">
+        <legend>I'm a <span>(optional)</span></legend>
+        <label><input type="radio" name="role" value="dancer"><span>Dancer</span></label>
+        <label><input type="radio" name="role" value="fitness"><span>Fitness</span></label>
+        <label><input type="radio" name="role" value="creator"><span>Creator</span></label>
+        <label><input type="radio" name="role" value="studio"><span>Studio or gym</span></label>
+        <label><input type="radio" name="role" value="curious"><span>Just curious</span></label>
+      </fieldset>
+      <label class="sr" for="join-make">What would you make with it? Optional</label>
+      <input id="join-make" class="join-field" name="make" type="text" autocomplete="off" maxlength="280" placeholder="What would you make with it? (optional)">
+      <!-- honeypot: people never see this field -->
+      <div class="hp" aria-hidden="true"><label for="join-url2">Leave this empty</label><input id="join-url2" name="contact_url_2" type="text" tabindex="-1" autocomplete="new-password"></div>
+      <p class="join-error" id="join-error" role="alert" hidden></p>
+      <button class="btn join-go" type="submit" id="join-go"><span class="dot"></span>Join the list</button>
+      <p class="join-note" id="join-note">No date yet. One email from me when it's your turn. No spam, never sold. <a href="/privacy/#waitlist">What's kept</a></p>
+    </form>
+    <div class="joined" id="joined" tabindex="-1" hidden>
+      <p class="label">You're on the list</p>
+      <h2>See you on the floor.</h2>
+      <p>No date yet. When it's your turn you get one email from me. Till then, follow <a href="https://www.instagram.com/dance.maxing/">@dance.maxing</a> to see what I'm making with it.</p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Dancemaxing &middot; made in Miami</span>
-    <nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://www.instagram.com/dance.maxing/" rel="me">Instagram</a><a href="https://www.tiktok.com/@dance.maxing" rel="me">TikTok</a></nav>
-  </div>
+<footer class="bar">
+  <button type="button" class="sound" id="sound" aria-pressed="false">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="sound-text"><span class="label">My take &middot; House 124</span><b id="sound-word">Sound on</b></span>
+  </button>
+  <nav class="tabs" aria-label="Site">
+    <button type="button" data-go="home"><span class="n">1</span>Home</button>
+    <button type="button" data-go="moves"><span class="n">2</span>Moves</button>
+    <button type="button" data-go="setup"><span class="n">3</span>Setup</button>
+    <button type="button" data-go="yours"><span class="n">4</span>Yours</button>
+    <button type="button" data-go="join" class="tab-join"><span class="n">5</span>Join</button>
+  </nav>
+  <a class="handle" href="https://www.instagram.com/dance.maxing/" rel="me">@dance.maxing</a>
 </footer>
+
+</div>
+<script src="/assets/home.js" defer></script>
 <script src="/assets/join.js" defer></script>
 </body>
 </html>
