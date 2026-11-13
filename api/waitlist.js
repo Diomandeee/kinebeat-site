@@ -1,6 +1,7 @@
 // POST /api/waitlist: the dancemaxing.com waitlist form.
 //
-// Body (JSON): { email, handle?, source?, company? (honeypot, must be empty), elapsed (ms the page was open) }
+// Body (JSON): { email, handle?, role?, make?, source?, company? (honeypot, must be empty), elapsed (ms the page was open) }
+// role is one of dancer / fitness / creator / studio / curious; make is free text, at most 280 characters.
 // Answers: 200 { ok: true } for a signup, a repeat signup, and for anything that looks like a bot
 // (so bots learn nothing); 400 { ok: false, field } for a bad email or handle; 429 when rate limited.
 //
@@ -65,6 +66,8 @@ export async function POST(request) {
   const email = typeof body.email === "string" ? body.email.slice(0, 300) : "";
   const handle = typeof body.handle === "string" ? body.handle.slice(0, 120) : "";
   const source = typeof body.source === "string" ? body.source.slice(0, 60) : "";
+  const role = typeof body.role === "string" ? body.role.slice(0, 20) : "";
+  const make = typeof body.make === "string" ? body.make.slice(0, 280) : "";
   const ipHash = createHash("sha256").update(`${salt}:${clientIP(request)}`).digest("hex");
   const env = process.env.VERCEL_ENV || "development";
 
@@ -73,7 +76,7 @@ export async function POST(request) {
     res = await fetch(`${url}/rest/v1/rpc/dancemaxing_waitlist_join`, {
       method: "POST",
       headers: { apikey: key, "content-type": "application/json" },
-      body: JSON.stringify({ p_email: email, p_handle: handle, p_source: source, p_ip_hash: ipHash, p_env: env }),
+      body: JSON.stringify({ p_email: email, p_handle: handle, p_source: source, p_ip_hash: ipHash, p_env: env, p_role: role, p_make: make }),
       signal: AbortSignal.timeout(8000),
     });
   } catch {

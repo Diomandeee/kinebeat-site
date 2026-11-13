@@ -18,6 +18,7 @@
   var MESSAGES = {
     email: "That email doesn't look right.",
     handle: "That handle doesn't look right. Letters, numbers, dots and underscores.",
+    role: "Pick one of the options, or leave it blank.",
     rate_limited: "Too many tries from here. Give it an hour.",
     network: "Couldn't reach us. Check your connection and try again.",
     other: "Something broke on our side. Try again in a minute."
@@ -26,7 +27,8 @@
   function show(kind) {
     err.textContent = MESSAGES[kind] || MESSAGES.other;
     err.hidden = false;
-    (kind === "handle" ? handle : email).setAttribute("aria-invalid", "true");
+    if (kind === "handle") handle.setAttribute("aria-invalid", "true");
+    else if (kind === "email") email.setAttribute("aria-invalid", "true");
   }
 
   function clear() {
@@ -48,6 +50,8 @@
       body: JSON.stringify({
         email: value,
         handle: handle.value.trim(),
+        role: (form.querySelector('input[name="role"]:checked') || {}).value || "",
+        make: (document.getElementById("join-make") || {}).value ? document.getElementById("join-make").value.trim().slice(0, 280) : "",
         source: source,
         company: company.value,
         elapsed: Date.now() - opened
