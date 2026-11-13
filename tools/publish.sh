@@ -51,10 +51,11 @@ if [ -f "$OUT/assets/MEDIA.txt" ]; then
   rm "$OUT/assets/MEDIA.txt"
 fi
 
+# No "trailingSlash": it would 308 the POST to /api/waitlist. Without it /support and /support/ both
+# serve, so the store's URLs (with the slash) keep working.
 cat > "$OUT/vercel.json" <<'EOF'
 {
   "cleanUrls": true,
-  "trailingSlash": true,
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
