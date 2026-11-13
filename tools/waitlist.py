@@ -11,12 +11,17 @@ this Mac. Everything reads production rows unless --env says otherwise.
     tools/waitlist.py csv [--out list.csv]       full export (stdout without --out)
     tools/waitlist.py wave 1 --first 50          put the 50 earliest waiting people in wave 1
     tools/waitlist.py wave 1 --emails a@x.com,b@y.com
-    tools/waitlist.py invited 1                  mark everyone in wave 1 as invited (after you send it)
+    tools/waitlist.py wave 1 --first 50 --out wave1.txt   also write the wave's emails, one per line
+    tools/waitlist.py invited 1 --from wave1.invited.json  mark only the people Apple's group now holds
+    tools/waitlist.py invited 1                  mark everyone in wave 1 as invited
     tools/waitlist.py remove someone@x.com       delete them for good (a removal request; the privacy page promises it)
     tools/waitlist.py migrate                    apply supabase/waitlist.sql (idempotent)
 
-Nothing here sends email or shows a link anywhere. Sending the TestFlight link to a wave is
-Mohamed's own step.
+Nothing here sends email or shows a link anywhere. Testers get in by email waves (his choice,
+2026-11-13): `wave --out` writes the file that the release lane's
+`asc_external_beta_dm.py invite <file> --send` takes (on his word, once Apple has approved the beta
+build). That writes `<file>.invited.json`, and `invited --from` reads it, so anyone App Store Connect
+refused stays waiting in the wave.
 """
 import argparse
 import csv
@@ -84,7 +89,9 @@ def main():
     p = sub.add_parser("wave"); p.add_argument("n", type=int)
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--first", type=int); g.add_argument("--emails")
+    p.add_argument("--out", help="also write the wave's emails here, one per line (the invite file)")
     p = sub.add_parser("invited"); p.add_argument("n", type=int)
+    p.add_argument("--from", dest="from_file", help="the .invited.json the invite step wrote")
     p = sub.add_parser("remove"); p.add_argument("email")
     sub.add_parser("migrate")
     a = ap.parse_args()
@@ -133,10 +140,30 @@ def main():
         print(f"wave {a.n}: {len(got)} people")
         for r in got:
             print(" ", r["email"])
+        if a.out:
+            # Everyone waiting in this wave, not only the ones just added, so a rerun writes the whole wave.
+            members = sql(f"select email from dancemaxing.waitlist where env = {env} and wave = {a.n} "
+                          f"and status = 'waiting' order by created_at asc")
+            with open(a.out, "w") as f:
+                f.write(f"# Dancemaxing wave {a.n}, {len(members)} people, from tools/waitlist.py\n")
+                f.writelines(m["email"] + "\n" for m in members)
+            print(f"wrote {len(members)} emails to {a.out}", file=sys.stderr)
     elif a.cmd == "invited":
+        where = f"env = {env} and wave = {a.n} and status = 'waiting'"
+        if a.from_file:
+            res = json.load(open(a.from_file)).get("results", [])
+            ok = sorted({r["email"].strip().lower() for r in res if r.get("in_group")})
+            left = [r["email"] for r in res if not r.get("in_group")]
+            if not ok:
+                sys.exit(f"nobody in {a.from_file} is in the group; nothing marked")
+            where += f" and email_norm in ({', '.join(lit(e) for e in ok)})"
         got = sql(f"update dancemaxing.waitlist set status = 'invited', invited_at = now(), updated_at = now() "
-                  f"where env = {env} and wave = {a.n} and status = 'waiting' returning email")
+                  f"where {where} returning email")
         print(f"wave {a.n}: {len(got)} marked invited")
+        if a.from_file and left:
+            print(f"not in the group, still waiting ({len(left)}):")
+            for e in left:
+                print(" ", e)
     elif a.cmd == "remove":
         # A removal request deletes the row: the privacy page says we remove it, not that we flag it.
         got = sql(f"delete from dancemaxing.waitlist "
