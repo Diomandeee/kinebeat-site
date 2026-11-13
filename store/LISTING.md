@@ -55,7 +55,7 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains), liv
 > Talk over a take to remember what you were going for. Turn on transcription to read them back.
 >
 > YOURS, ON YOUR PHONE
-> No account needed. No ads. No tracking. The camera is read on the phone, and your takes and your music stay on it. Sign in with Apple if you want your profile to come with you to a new phone.
+> No account needed. No ads. No tracking. The camera is read on the phone, and your takes and your music are never sent to us. Sign in with Apple if you want your profile to come with you to a new phone.
 >
 > All you need is one iPhone and some room to move.
 
@@ -75,7 +75,7 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains), liv
 
 > You can use everything in Dancemaxing without signing in. To test: open the app, go through the short intro and tap Play, allow Camera and Microphone, then stand 2 to 3 meters from the phone so your whole body is in view and move. Moving opens up the sound, standing still takes the drums out, and a raised hand plays notes. Tap record to film a take and tap it again to stop: the app cuts the take to the music and saves it to Photos (add only). Motion, Speech Recognition and Apple Music are asked for only when a feature uses them.
 >
-> Sign in with Apple is optional and is at Profile, Account. It keeps a copy of your profile (name, streak, takes, minutes danced) so it comes back on a new phone. To delete the account: Profile, Account, Delete account, then confirm. Deleting removes the account and its profile from our server at once.
+> Sign in with Apple is optional and is at Profile, Account. It keeps a copy of your profile (your name, the date you started, your takes, minutes danced and the days you danced) so it comes back on a new phone. To delete the account: Profile, Account, Delete account, then confirm. Deleting removes the account and its profile from our server at once.
 >
 > Signed out, the app makes no network requests of its own. Signed in, it talks to Apple and to our account server. Profile, Stream is off at every launch; turned on, it sends the camera picture and the app's music to a computer on the same Wi-Fi and nowhere else.
 
