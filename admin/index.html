@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dancemaxing waitlist export</title>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<main class="wrap">
+  <article class="doc">
+    <p class="label">Admin</p>
+    <h1>Waitlist</h1>
+    <p>Downloads the whole list as a CSV. The token is the value of <code>WAITLIST_ADMIN_TOKEN</code> on the Vercel project. It is sent in a header, never kept by this page.</p>
+    <form id="x" class="join" autocomplete="off">
+      <div class="join-row">
+        <label class="sr" for="tok">Admin token</label>
+        <input id="tok" type="password" placeholder="admin token" required autocomplete="off">
+        <button class="btn" type="submit">Download CSV</button>
+      </div>
+      <label class="join-note"><input id="pv" type="checkbox"> preview test rows instead of the real list</label>
+      <p class="join-error" id="msg" role="status"></p>
+    </form>
+  </article>
+</main>
+<script>
+document.getElementById("x").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var msg = document.getElementById("msg");
+  var tok = document.getElementById("tok");
+  msg.textContent = "Loading...";
+  var env = document.getElementById("pv").checked ? "?env=preview" : "";
+  fetch("/api/waitlist-export" + env, { headers: { authorization: "Bearer " + tok.value } })
+    .then(function (r) {
+      if (r.status === 404) throw new Error("Export is off: WAITLIST_ADMIN_TOKEN is not set on the Vercel project.");
+      if (r.status === 401) throw new Error("Wrong token.");
+      if (!r.ok) throw new Error("Error " + r.status);
+      var n = r.headers.get("x-waitlist-count");
+      var name = (r.headers.get("content-disposition") || "").replace(/.*filename="([^"]+)".*/, "$1") || "waitlist.csv";
+      return r.blob().then(function (b) {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        msg.textContent = n + " people. Saved " + name + ".";
+      });
+    })
+    .catch(function (err) { msg.textContent = err.message; })
+    .then(function () { tok.value = ""; });
+});
+</script>
+</body>
+</html>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dancemaxing: move and the music follows</title>
-<meta name="description" content="Dancemaxing turns your movement into music on one iPhone. Stand in front of the camera, move, and the beat follows you. Record the take and keep it.">
+<meta name="description" content="Dance in front of your iPhone and your body plays the music. Every session comes out different. Join the waitlist for the Dancemaxing beta.">
 <meta property="og:title" content="Dancemaxing">
-<meta property="og:description" content="Move and the music follows. One iPhone, no account.">
+<meta property="og:description" content="Dance and your body plays the music. Join the beta waitlist.">
 <meta property="og:image" content="/assets/icon-1024.png">
 <meta name="theme-color" content="#0a0814">
 <link rel="icon" href="/assets/favicon.png">
@@ -29,17 +29,39 @@
 <main>
   <div class="wrap hero">
     <div>
-      <p class="label rise">iPhone app &middot; public beta</p>
+      <p class="label rise">iPhone app &middot; beta opens in waves</p>
       <h1 class="rise d1">Move.<span class="follow">The music follows.</span></h1>
-      <p class="lede rise d2">Stand in front of your phone and start moving. Dancemaxing reads your body through the camera and plays the beat with you. Record the take and keep it.</p>
-      <div class="cta-row rise d3">
-        <!-- BETA_LINK: set href and remove aria-disabled once the public TestFlight group serves the public build. -->
-        <a class="btn" id="beta" aria-disabled="true"><span class="dot"></span>Beta on TestFlight soon</a>
-        <a class="btn ghost" href="#how">See how it works</a>
+      <p class="lede rise d2">Dance in front of your phone and your body plays the music. Every session comes out different, and what you made saves to My Music.</p>
+
+      <!-- The beta link is not on this page. Waves go out by email from the list (tools/waitlist.py).
+           BETA_LINK: only Mohamed's word puts a public link here. -->
+      <form class="join rise d3" id="join" action="/api/waitlist" method="post" novalidate>
+        <p class="label join-title" id="join-title">Get on the beta list</p>
+        <div class="join-row">
+          <label class="sr" for="join-email">Email</label>
+          <input id="join-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="you@email.com" aria-describedby="join-note join-error">
+          <button class="btn" type="submit" id="join-go"><span class="dot"></span>Join the waitlist</button>
+        </div>
+        <label class="sr" for="join-handle">Instagram or TikTok handle, optional</label>
+        <input id="join-handle" name="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="@ your IG or TikTok (optional)" aria-describedby="join-note">
+        <!-- honeypot: people never see this field -->
+        <div class="hp" aria-hidden="true"><label for="join-company">Company</label><input id="join-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="join-error" id="join-error" role="alert" hidden></p>
+        <p class="join-note" id="join-note">One email when your spot in the beta opens. No spam, never sold. <a href="/privacy/#waitlist">What we keep</a></p>
+      </form>
+      <div class="joined" id="joined" tabindex="-1" hidden>
+        <p class="label">You're on the list</p>
+        <h2>See you on the floor.</h2>
+        <p>When your wave opens you get one email with the beta link. Till then, follow <a href="https://www.instagram.com/dance.maxing/">@dance.maxing</a> to see what people are making.</p>
       </div>
     </div>
 
     <div class="stage rise d4" aria-hidden="true">
+      <!-- Hero loop: a real take from the app, the Fluid look. Vertical at its own pixels, never cropped.
+           The drawn figure underneath shows until the film loads, and stays for reduced motion. -->
+      <video class="film" autoplay muted loop playsinline preload="metadata" poster="/assets/hero-poster.jpg" disablepictureinpicture>
+        <source src="/assets/hero-loop.mp4" type="video/mp4">
+      </video>
       <span class="label tag">body &rarr; beat</span>
       <svg viewBox="0 0 400 500">
         <path class="wave b" d="M10 430 C 70 380, 130 480, 200 430 S 330 380, 390 430"/>
@@ -99,9 +121,9 @@
       <p class="label">Straight answers</p>
       <h2>Yours, on your phone.</h2>
       <div class="facts">
-        <div class="fact"><h3>No account</h3><p>Open it and play. There is nothing to sign up for.</p></div>
+        <div class="fact"><h3>No account</h3><p>Open the app and play. There is nothing to sign up for in it. The waitlist only needs an email to send you the beta.</p></div>
         <div class="fact"><h3>Stays on the phone</h3><p>The camera is read on the phone. Your takes are saved on the phone. Nothing is sent to us.</p></div>
-        <div class="fact"><h3>Free beta</h3><p>The beta runs on Apple's TestFlight. Tell us what breaks and what you want next.</p></div>
+        <div class="fact"><h3>Free beta, in waves</h3><p>The beta runs on Apple's TestFlight. We let people in a wave at a time. Join the list, then tell us what breaks and what you want next.</p></div>
       </div>
     </div>
   </section>
@@ -113,5 +135,6 @@
     <nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://www.instagram.com/dance.maxing/" rel="me">Instagram</a><a href="https://www.tiktok.com/@dance.maxing" rel="me">TikTok</a></nav>
   </div>
 </footer>
+<script src="/assets/join.js" defer></script>
 </body>
 </html>

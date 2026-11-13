@@ -1,0 +1,6 @@
+# Binary media for the site, kept on origin branch assets/dancemaxing-site-media (tools/publish.sh copies them in). <path> <sha256> <bytes>
+assets/icon-1024.png 91748df9a8cdf87527cca5d6927a17115446592694d2d99c4b08d41c48ec80bb 10336
+assets/apple-touch-icon.png cf28dcadf9b1eb30785decc3ccff6b6b61054824dacd7ce15708f4d5897c8960 2516
+assets/favicon.png 93fa1e6ac3b7f9e55a81132b6c45603b857a2b9e9a86d0951c9e80ba1d7e630a 818
+assets/hero-loop.mp4 168ac597263972acf2c01fd4d7639f920d9e143c0ceb8955f68118cd082e8aa0 1229514
+assets/hero-poster.jpg 39be24cb07d623a9491b1a9654518ba3ee271e8d0872ce7697f1557022adb9bc 24296
