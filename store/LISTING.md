@@ -6,7 +6,7 @@ The record: **6833654485 "Dancemaxing"**, created 2026-11-11. Bundle id `com.dio
 
 Already set on the record through the API on 2026-11-11: categories, subtitle, content rights, age rating, copyright, version 1.0 description, keywords and promotional text, the TestFlight beta description, the support, marketing and privacy URLs, the review contact (his own phone number), the feedback email (support@dancemaxing.com, which forwards to his inbox), and the groups "Dancemaxing Internal" and "Dancemaxing Public Beta". The text on the record is still the 2026-11-11 text. The text in this file was rewritten on 2026-11-12 for the app as it is now (a sound pack, the body mix, camera mode); `asc_external_beta_dm.py text <build>` puts the TestFlight parts on the record, and the version 1.0 text goes on before a store submission.
 
-Checked against the app at Foundry motionmixapp main 7f658ce on 2026-11-12 (internal build 139.104). The public pages (home and support) were rewritten the same day to say the same things; they are landed but go live only when the site is published again. If a feature changes, change this file in the same change.
+Checked against the app at Foundry motionmixapp main 7f658ce on 2026-11-12 (internal build 139.104). On 2026-11-13 the text was changed for optional Sign in with Apple (the account lane's landing, `docs/ACCOUNTS.md` in the app repo): nothing in the app sits behind it, and it keeps a small profile on our account server. Until that landing is in a build, the account lines below are ahead of the app. The public pages (home and support) were rewritten the same day to say the same things; they are landed but go live only when the site is published again. If a feature changes, change this file in the same change.
 
 Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains), live over HTTPS on Vercel since 2026-11-11. support@dancemaxing.com forwards to his inbox. Social: @dance.maxing on Instagram and TikTok.
 
@@ -55,7 +55,7 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains), liv
 > Talk over a take to remember what you were going for. Turn on transcription to read them back.
 >
 > YOURS, ON YOUR PHONE
-> No account. No ads. No tracking. The camera is read on the phone and your takes stay on the phone.
+> No account needed. No ads. No tracking. The camera is read on the phone, and your takes and your music stay on it. Sign in with Apple if you want your profile to come with you to a new phone.
 >
 > All you need is one iPhone and some room to move.
 
@@ -69,29 +69,45 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains), liv
 
 ## App Review information
 
-- Sign-in required: No.
+- Sign-in required: No. Nothing in the app sits behind sign-in, so there is no demo account.
 - Contact: Mohamed Diomande, his email and his own phone number (set on the record 2026-11-11).
 - Notes:
 
-> Dancemaxing needs no account. To test: open the app, go through the short intro and tap Play, allow Camera and Microphone, then stand 2 to 3 meters from the phone so your whole body is in view and move. Moving opens up the sound, standing still takes the drums out, and a raised hand plays notes. Tap record to film a take and tap it again to stop: the app cuts the take to the music and saves it to Photos (add only). Motion, Speech Recognition and Apple Music are asked for only when a feature uses them. The app makes no network requests of its own.
+> You can use everything in Dancemaxing without signing in. To test: open the app, go through the short intro and tap Play, allow Camera and Microphone, then stand 2 to 3 meters from the phone so your whole body is in view and move. Moving opens up the sound, standing still takes the drums out, and a raised hand plays notes. Tap record to film a take and tap it again to stop: the app cuts the take to the music and saves it to Photos (add only). Motion, Speech Recognition and Apple Music are asked for only when a feature uses them.
+>
+> Sign in with Apple is optional and is at Profile, Account. It keeps a copy of your profile (name, streak, takes, minutes danced) so it comes back on a new phone. To delete the account: Profile, Account, Delete account, then confirm. Deleting removes the account and its profile from our server at once.
+>
+> Signed out, the app makes no network requests of its own. Signed in, it talks to Apple and to our account server. Profile, Stream is off at every launch; turned on, it sends the camera picture and the app's music to a computer on the same Wi-Fi and nowhere else.
+
+Not in the notes on purpose: the app does not yet ask Apple to revoke the sign-in when an account is deleted. That needs a Sign in with Apple key from the developer portal (Mohamed's). Do not write that it does until it does.
 
 ## App Privacy (nutrition label)
 
-Answer: **Data Not Collected.**
+Answer for every build with sign-in: **Data Collected**, and only when someone signs in. All four are linked to the person, used for App Functionality, and none is used for tracking. They are filled in on App Store Connect in a browser (Apple has no API for them); TestFlight does not need them, a store submission does.
 
-Why that is true for this build, checked in code at `7bd1846`:
+| Type | What it is |
+|---|---|
+| Contact Info, Email Address | The email Apple shares at sign-in. It can be a private relay address. |
+| Contact Info, Name | The profile name, up to 40 characters. |
+| Identifiers, User ID | The account's id on our server, tied to the Apple sign-in. |
+| Usage Data, Product Interaction | Take count, minutes danced, days danced. |
+
+Not collected, signed in or not: camera frames, takes, video, music, movement logs, voice notes, the profile picture, location, contacts, photos. The app's `PrivacyInfo.xcprivacy` declares the same four types. Before sign-in the answer was "Data Not Collected"; that stays true only for builds without it.
+
+Why:
 
 - No analytics, ads, crash or tracking SDKs in the target. `PrivacyInfo.xcprivacy` declares `NSPrivacyTracking` false with no tracking domains.
-- The public build compiles out the studio paths. Its barrier tests (`MotionMixPublicTests/PublicBuildBarrierTests.swift`, 16 tests) assert that no server listens, nothing is advertised, peer discovery does not start, Participation has no coordinator, Record All is refused and Studio Mode stays off.
+- The account lives on its own Supabase project ("Dancemaxing", US). Signed out, the app makes no request to it (`testSignedOutTheAccountMakesNoRequestAtAll`). It first connects when someone taps Sign in with Apple.
+- The public build compiles out the studio paths. Its barrier tests (`MotionMixPublicTests/PublicBuildBarrierTests.swift`) assert that no server listens, nothing is advertised, peer discovery does not start, Participation has no coordinator, Record All is refused, Studio Mode stays off, and no studio machine address is in the binary.
 - Camera frames, recordings, voice notes and the Apple Music now-playing label stay on the phone.
 - Speech recognition runs on the phone when the device supports it (`requiresOnDeviceRecognition`); otherwise Apple's speech service processes it. Apple processing for its own frameworks is not "collected" by the developer.
 - TestFlight crash reports and feedback are collected by Apple's TestFlight, not by the app.
 
-Still to confirm before the label is final: the device pass in `docs/PUBLIC-BETA.md` (fresh install with a network capture shows no request to a `100.x`, `192.168.x` or `.local` host, and none to any other host either).
+Still to confirm on the sign-in build: a fresh install with a network capture shows, signed out, no request to any host of ours; signed in, only Apple and the account server.
 
 ## Export compliance
 
-`ITSAppUsesNonExemptEncryption` is `false` in `MotionMixApp/Info-Public.plist`, so App Store Connect does not ask per build. The app uses only encryption built into iOS (HTTPS through Apple frameworks, none of it to our servers in this build).
+`ITSAppUsesNonExemptEncryption` is `false` in `MotionMixApp/Info-Public.plist`, so App Store Connect does not ask per build. The app uses only encryption built into iOS (HTTPS through Apple frameworks; with sign-in, also to our account server).
 
 ## TestFlight
 
@@ -103,7 +119,7 @@ Still to confirm before the label is final: the device pass in `docs/PUBLIC-BETA
 >
 > Press record and the app films you, cuts the take to the music and saves it to Photos. Dance a few times and it can make you a theme song from what your moves picked most.
 >
-> This is the first public beta. One phone, no account.
+> This is the first public beta. One phone. You can dance without an account. Sign in with Apple if you want your profile to come with you to a new phone.
 
 **What to Test**
 
@@ -113,7 +129,8 @@ Still to confirm before the label is final: the device pass in `docs/PUBLIC-BETA
 > 4. Record a take of a minute or more. Did the cut land in Photos with sound?
 > 5. After a few minutes of dancing, open Library, My Music, Make my theme song. Does it sound like your session?
 > 6. Try it with a Bluetooth speaker.
-> 7. Tell us your iPhone model when something breaks. Take a screenshot to send feedback.
+> 7. Open Profile, Account and sign in with Apple. Sign out. Sign in again and delete the account. Did each step work?
+> 8. Tell us your iPhone model when something breaks. Take a screenshot to send feedback.
 
 **Feedback email**: support@dancemaxing.com (set on the record 2026-11-11; it forwards to his inbox).
 
