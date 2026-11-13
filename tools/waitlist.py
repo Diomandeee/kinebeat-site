@@ -12,7 +12,7 @@ this Mac. Everything reads production rows unless --env says otherwise.
     tools/waitlist.py wave 1 --first 50          put the 50 earliest waiting people in wave 1
     tools/waitlist.py wave 1 --emails a@x.com,b@y.com
     tools/waitlist.py invited 1                  mark everyone in wave 1 as invited (after you send it)
-    tools/waitlist.py remove someone@x.com       status removed (kept so they are not re-added by mistake)
+    tools/waitlist.py remove someone@x.com       delete them for good (a removal request; the privacy page promises it)
     tools/waitlist.py migrate                    apply supabase/waitlist.sql (idempotent)
 
 Nothing here sends email or shows a link anywhere. Sending the TestFlight link to a wave is
@@ -138,9 +138,10 @@ def main():
                   f"where env = {env} and wave = {a.n} and status = 'waiting' returning email")
         print(f"wave {a.n}: {len(got)} marked invited")
     elif a.cmd == "remove":
-        got = sql(f"update dancemaxing.waitlist set status = 'removed', updated_at = now() "
+        # A removal request deletes the row: the privacy page says we remove it, not that we flag it.
+        got = sql(f"delete from dancemaxing.waitlist "
                   f"where env = {env} and email_norm = {lit(a.email.strip().lower())} returning email")
-        print("removed" if got else "not on the list", a.email)
+        print("deleted" if got else "not on the list", a.email)
 
 
 if __name__ == "__main__":

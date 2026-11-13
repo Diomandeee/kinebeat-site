@@ -58,7 +58,17 @@ alter table dancemaxing.waitlist_attempts enable row level security;
 revoke all on all tables in schema dancemaxing from public, anon, authenticated;
 grant select, insert, update, delete on all tables in schema dancemaxing to service_role;
 
--- The only door in. Returns {"status": "joined" | "already" | "rate_limited" | "invalid"}.
+-- The only door in. Returns {"status": "joined" | "already" | "rate_limited" | "busy" | "invalid"}.
+--
+-- Limits (revised 2026-11-13 after review):
+--   * Only well-formed signups count as attempts, so a typo never uses up a try.
+--   * 20 an hour from one address (a gym, a campus or an event shares one address). The site hashes
+--     IPv6 on its /64, since one home gets billions of v6 addresses.
+--   * "busy" (not "rate_limited") when everyone together passes 600 attempts in ten minutes or 3000 new
+--     rows in an hour: a spike or a flood, nothing to do with the person's own address.
+--   * One advisory lock around count + insert, so a burst cannot overshoot the limits.
+--   * A repeat signup only fills answers that are still empty. Nobody can change someone else's
+--     answers by typing their email.
 drop function if exists public.dancemaxing_waitlist_join(text, text, text, text, text);
 create or replace function public.dancemaxing_waitlist_join(
   p_email   text,
@@ -83,6 +93,7 @@ declare
   v_make   text := nullif(btrim(regexp_replace(coalesce(p_make, ''), '[[:cntrl:]]+', ' ', 'g')), '');
   v_recent integer;
   v_flood  integer;
+  v_fresh  integer;
   v_new    boolean;
 begin
   if v_env not in ('production', 'preview', 'development') then v_env := 'development'; end if;
@@ -90,20 +101,11 @@ begin
     return jsonb_build_object('status', 'invalid', 'field', 'request');
   end if;
 
-  -- Rate limits: 6 tries an hour from one address, 400 in ten minutes from everyone.
-  select count(*) into v_recent from dancemaxing.waitlist_attempts
-    where ip_hash = p_ip_hash and at > now() - interval '1 hour';
-  select count(*) into v_flood from dancemaxing.waitlist_attempts
-    where at > now() - interval '10 minutes';
-  if v_recent >= 6 or v_flood >= 400 then
-    return jsonb_build_object('status', 'rate_limited');
-  end if;
-  insert into dancemaxing.waitlist_attempts (ip_hash) values (p_ip_hash);
-  delete from dancemaxing.waitlist_attempts where at < now() - interval '2 days';
-
+  -- Check the answers first. Nothing is written for a bad one.
   if char_length(v_email) > 254
      or v_norm !~ '^[a-z0-9.!#$%&''*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$'
-     or v_norm !~ '\.[a-z]{2,}$' then
+     or v_norm !~ '\.[a-z]{2,}$'
+     or v_norm ~ '^\.|\.\.|\.@' then
     return jsonb_build_object('status', 'invalid', 'field', 'email');
   end if;
 
@@ -124,13 +126,31 @@ begin
     v_make := left(v_make, 280);
   end if;
 
+  perform pg_advisory_xact_lock(hashtext('dancemaxing.waitlist.join'));
+
+  select count(*) into v_recent from dancemaxing.waitlist_attempts
+    where ip_hash = p_ip_hash and at > now() - interval '1 hour';
+  if v_recent >= 20 then
+    return jsonb_build_object('status', 'rate_limited');
+  end if;
+  select count(*) into v_flood from dancemaxing.waitlist_attempts
+    where at > now() - interval '10 minutes';
+  select count(*) into v_fresh from dancemaxing.waitlist
+    where env = v_env and created_at > now() - interval '1 hour';
+  if v_flood >= 600 or v_fresh >= 3000 then
+    return jsonb_build_object('status', 'busy');
+  end if;
+
+  insert into dancemaxing.waitlist_attempts (ip_hash) values (p_ip_hash);
+  delete from dancemaxing.waitlist_attempts where at < now() - interval '2 days';
+
   insert into dancemaxing.waitlist as w (env, email, email_norm, handle, source, role, make)
     values (v_env, v_email, v_norm, v_handle, v_source, v_role, v_make)
   on conflict (env, email_norm) do update
     set signups    = w.signups + 1,
-        handle     = coalesce(excluded.handle, w.handle),
-        role       = coalesce(excluded.role, w.role),
-        make       = coalesce(excluded.make, w.make),
+        handle     = coalesce(w.handle, excluded.handle),
+        role       = coalesce(w.role, excluded.role),
+        make       = coalesce(w.make, excluded.make),
         updated_at = now()
   returning (xmax = 0) into v_new;
 
@@ -144,8 +164,13 @@ grant execute on function public.dancemaxing_waitlist_join(text, text, text, tex
 comment on table dancemaxing.waitlist is 'Dancemaxing early access list from dancemaxing.com. Email, optional IG/TikTok handle, optional role and what they would make; kept to invite people in waves. See privacy page.';
 
 -- Read side for the site's admin export (api/waitlist-export.js). service_role only.
+-- Paged by id: PostgREST returns at most 1000 rows per call (max_rows), so the export asks page by
+-- page until a short page comes back. People who asked to be removed are deleted (tools/waitlist.py
+-- remove), so there is nothing to filter.
 drop function if exists public.dancemaxing_waitlist_export(text);
-create or replace function public.dancemaxing_waitlist_export(p_env text default 'production')
+drop function if exists public.dancemaxing_waitlist_export(text, bigint, integer);
+create or replace function public.dancemaxing_waitlist_export(
+  p_env text default 'production', p_after_id bigint default 0, p_limit integer default 1000)
 returns table (
   id bigint, created_at timestamptz, email text, handle text, role text, make text, source text, signups integer,
   wave integer, invited_at timestamptz, status text, note text
@@ -155,8 +180,17 @@ security definer
 set search_path = ''
 stable
 as $$
-  select id, created_at, email, handle, role, make, source, signups, wave, invited_at, status, note
-  from dancemaxing.waitlist where env = p_env order by created_at asc;
+  select w.id, w.created_at, w.email, w.handle, w.role, w.make, w.source, w.signups, w.wave, w.invited_at, w.status, w.note
+  from dancemaxing.waitlist w
+  where w.env = p_env and w.id > coalesce(p_after_id, 0) and w.status <> 'removed'
+  order by w.id asc
+  limit least(greatest(coalesce(p_limit, 1000), 1), 1000);
 $$;
-revoke all on function public.dancemaxing_waitlist_export(text) from public, anon, authenticated;
-grant execute on function public.dancemaxing_waitlist_export(text) to service_role;
+revoke all on function public.dancemaxing_waitlist_export(text, bigint, integer) from public, anon, authenticated;
+grant execute on function public.dancemaxing_waitlist_export(text, bigint, integer) to service_role;
+
+-- The scrambled address codes are deleted after two days even when nobody signs up for a while
+-- (the privacy page promises it). Hourly, by pg_cron. Scheduling the same name again replaces it.
+create extension if not exists pg_cron with schema pg_catalog;
+select cron.schedule('dancemaxing-waitlist-attempts-prune', '17 * * * *',
+  $cron$delete from dancemaxing.waitlist_attempts where at < now() - interval '2 days'$cron$);
