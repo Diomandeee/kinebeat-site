@@ -35,7 +35,7 @@ export async function GET(request) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const res = await fetch(`${url}/rest/v1/rpc/dancemaxing_waitlist_export`, {
     method: "POST",
-    headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json" },
+    headers: { apikey: key, "content-type": "application/json" },
     body: JSON.stringify({ p_env: env }),
     signal: AbortSignal.timeout(15000),
   });

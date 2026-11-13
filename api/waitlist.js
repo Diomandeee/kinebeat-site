@@ -8,7 +8,8 @@
 // public.dancemaxing_waitlist_join (supabase/waitlist.sql). Rate limits live in the database, keyed
 // by a salted hash of the IP; the IP itself is never stored.
 //
-// Env (Vercel project "dancemaxing"): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, WAITLIST_IP_SALT.
+// Env (Vercel project "dancemaxing"): SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (the project's secret key,
+// sb_secret_..., sent as apikey only; the legacy JWT keys are off on that project), WAITLIST_IP_SALT.
 // VERCEL_ENV (set by Vercel) decides which list a row goes on: production rows are the real list,
 // preview rows are tests and never show up in tools/waitlist.py's default read.
 
@@ -71,7 +72,7 @@ export async function POST(request) {
   try {
     res = await fetch(`${url}/rest/v1/rpc/dancemaxing_waitlist_join`, {
       method: "POST",
-      headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json" },
+      headers: { apikey: key, "content-type": "application/json" },
       body: JSON.stringify({ p_email: email, p_handle: handle, p_source: source, p_ip_hash: ipHash, p_env: env }),
       signal: AbortSignal.timeout(8000),
     });
