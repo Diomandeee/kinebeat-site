@@ -6,7 +6,7 @@ The record: **6833654485 "Dancemaxing"**, created 2026-11-11. Bundle id `com.dio
 
 Already set on the record through the API on 2026-11-11: categories, subtitle, content rights, age rating, copyright, version 1.0 description, keywords and promotional text, the TestFlight beta description, the support, marketing and privacy URLs, the review contact (his own phone number), the feedback email (support@dancemaxing.com, which forwards to his inbox), and the groups "Dancemaxing Internal" and "Dancemaxing Public Beta". The text on the record is still the 2026-11-11 text. The text in this file was rewritten on 2026-11-12 for the app as it is now (a sound pack, the body mix, camera mode); `asc_external_beta_dm.py text <build>` puts the TestFlight parts on the record, and the version 1.0 text goes on before a store submission.
 
-Checked against the app at Foundry motionmixapp main b814116 on 2026-11-12 (internal build 139.102). If a feature changes, change this file in the same change.
+Checked against the app at Foundry motionmixapp main 7f658ce on 2026-11-12 (internal build 139.104). The public pages (home and support) were rewritten the same day to say the same things; they are landed but go live only when the site is published again. If a feature changes, change this file in the same change.
 
 Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains), live over HTTPS on Vercel since 2026-11-11. support@dancemaxing.com forwards to his inbox. Social: @dance.maxing on Instagram and TikTok.
 
@@ -44,6 +44,9 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains), liv
 > Raise a hand and it plays the melody.
 > Hit the air for a clap or a crash.
 > Go bigger and the music goes with you.
+>
+> NEVER THE SAME TWICE
+> Every session comes out different. Step out and back in, or stop and start, and the music turns a corner. Dance a few times and the app makes you a theme song from what your moves picked most.
 >
 > RECORD THE TAKE
 > Press record and the app films you. It cuts the take to the music, pulls stills of the poses you landed and saves it all to Photos. The music you made is kept in My Music.
@@ -96,19 +99,21 @@ Still to confirm before the label is final: the device pass in `docs/PUBLIC-BETA
 
 > Dancemaxing turns your movement into music on one iPhone. Prop the phone up, step back and move.
 >
-> Moving opens up the sound. Stop and the drums drop out. Raise a hand and it plays the melody. Hit the air for a clap or a crash.
+> Moving opens up the sound. Stop and the drums drop out. Raise a hand and it plays the melody. Hit the air for a clap or a crash. No two sessions come out the same.
 >
-> Press record and the app films you, cuts the take to the music and saves it to Photos.
+> Press record and the app films you, cuts the take to the music and saves it to Photos. Dance a few times and it can make you a theme song from what your moves picked most.
 >
 > This is the first public beta. One phone, no account.
 
 **What to Test**
 
-> 1. Go through the intro, tap Play and move. Does the music follow you? What felt off?
-> 2. Stop, then move again. Raise a hand. Hit the air. Did you hear each one?
-> 3. Record a take of at least a minute. Did the cut land in Photos with sound?
-> 4. Try it with a Bluetooth speaker.
-> 5. Tell us your iPhone model when something breaks. Take a screenshot in the app to send feedback.
+> 1. Tap Play and move. Does the music follow you? What felt off?
+> 2. Stop, then move again. Step out of the frame and come back. Did the music turn a corner each time?
+> 3. Raise a hand. Hit the air. Did you hear each one?
+> 4. Record a take of a minute or more. Did the cut land in Photos with sound?
+> 5. After a few minutes of dancing, open Library, My Music, Make my theme song. Does it sound like your session?
+> 6. Try it with a Bluetooth speaker.
+> 7. Tell us your iPhone model when something breaks. Take a screenshot to send feedback.
 
 **Feedback email**: support@dancemaxing.com (set on the record 2026-11-11; it forwards to his inbox).
 
