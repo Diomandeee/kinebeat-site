@@ -11,9 +11,12 @@
   var err = document.getElementById("join-error");
   var done = document.getElementById("joined");
 
-  // Which post brought them: ?ref=tt, ?ref=ig, or utm_source.
+  // Which post brought them: ?ref=tt, ?ref=ig, or utm_source. A form on another page says which page it is
+  // with data-source (the Crate DNA page: "crate"), so its rows read "crate" or "crate-tt" in the list.
   var q = new URLSearchParams(location.search);
-  var source = (q.get("ref") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
+  var ref = (q.get("ref") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9._-]/g, "");
+  var page = (form.getAttribute("data-source") || "").toLowerCase().replace(/[^a-z0-9._-]/g, "");
+  var source = [page, ref].filter(Boolean).join("-").slice(0, 40);
 
   var MESSAGES = {
     email: "That email doesn't look right.",
