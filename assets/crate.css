@@ -128,3 +128,8 @@
 .c-facts dt { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
 .c-facts dd { color: var(--ink-dim); font-size: 15px; margin-top: 6px; }
 @media (max-width: 880px) { .c-facts .facts { grid-template-columns: 1fr; } }
+
+/* site.css gives section.block no side padding (its old home wrapped a .wrap inside); here the section is the wrap */
+.crate-page section.block { padding-left: var(--gutter); padding-right: var(--gutter); }
+.crate-page .top nav a { white-space: nowrap; }
+@media (max-width: 560px) { .crate-page .top nav { gap: 12px; font-size: 12px; } .crate-page .brand { gap: 9px; } }
