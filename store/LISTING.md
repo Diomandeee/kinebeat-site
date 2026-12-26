@@ -23,6 +23,7 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains; toda
 | Support URL | https://dancemaxing.com/support/ |
 | Marketing URL | https://dancemaxing.com/ |
 | Privacy policy URL | https://dancemaxing.com/privacy/ |
+| Terms of use URL | https://dancemaxing.com/terms/ |
 | Copyright | 2026 Mohamed Diomande |
 | Price | Free |
 
@@ -72,21 +73,20 @@ Domain: `dancemaxing.com`, Mohamed's since 2026-10-17 (Squarespace Domains; toda
 - Contact: Mohamed Diomande, email and a **real phone number** (the one on file today, 718-555-5555, is a placeholder).
 - Notes:
 
-> Dancemaxing needs no account. To test: open the app, go through the short intro (pick a genre, tap Play), allow Camera and Microphone, then stand 2 to 3 meters from the phone so your whole body is in view and move. Raise both arms or bounce and the music changes. Tap record to record a take, stop it, then open the Library to play it back and tap Save to Photos. Motion, Photos (add only), Speech Recognition and Apple Music are asked for only when a feature uses them. The app makes no network requests of its own.
+> Dancemaxing works without an account. To test: open the app, go through the short intro, allow Camera and Microphone, then stand 2 to 3 meters from the phone so your whole body is in view and move. Raise both arms or bounce and the music changes. Tap record to record a take, stop it, then open the Library to play it back and tap Save to Photos. Motion, Photos (add only), Speech Recognition and Apple Music are asked for only when a feature uses them. Video and takes stay on the device. Sign in with Apple is optional and includes in-app Delete Account under Profile, Account, Delete account.
 
 ## App Privacy (nutrition label)
 
-Answer: **Data Not Collected.**
+Answer: **Data Linked to You (only if the user opts into the optional Sign in with Apple account; nothing is collected when signed out, and zero data is used for tracking).**
 
-Why that is true for this build, checked in code at `7bd1846`:
-
-- No analytics, ads, crash or tracking SDKs in the target. `PrivacyInfo.xcprivacy` declares `NSPrivacyTracking` false with no tracking domains.
-- The public build compiles out the studio paths. Its barrier tests (`MotionMixPublicTests/PublicBuildBarrierTests.swift`, 16 tests) assert that no server listens, nothing is advertised, peer discovery does not start, Participation has no coordinator, Record All is refused and Studio Mode stays off.
-- Camera frames, recordings, voice notes and the Apple Music now-playing label stay on the phone.
-- Speech recognition runs on the phone when the device supports it (`requiresOnDeviceRecognition`); otherwise Apple's speech service processes it. Apple processing for its own frameworks is not "collected" by the developer.
-- TestFlight crash reports and feedback are collected by Apple's TestFlight, not by the app.
-
-Still to confirm before the label is final: the device pass in `docs/PUBLIC-BETA.md` (fresh install with a network capture shows no request to a `100.x`, `192.168.x` or `.local` host, and none to any other host either).
+Must match `MotionMixApp/PrivacyInfo.xcprivacy` exactly:
+- **Email Address** (App Functionality, linked, not tracking) — Apple email or Hide My Email relay when signed in.
+- **User ID** (App Functionality, linked, not tracking) — account ID when signed in.
+- **Name** (App Functionality, linked, not tracking) — profile display name when signed in.
+- **Product Interaction** (App Functionality, linked, not tracking) — takes count, minutes danced, days danced when signed in.
+- **Other Data Types** (App Functionality, linked, not tracking) — session IP/device type until sign-out.
+- **NSPrivacyTracking:** `false` (no analytics, no ads, no tracking SDKs).
+- **Camera frames, recordings, voice notes, and Apple Music now-playing labels** always stay on the phone.
 
 ## Export compliance
 
