@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join the Waitlist · Dancemaxing</title>
+<meta name="description" content="Get early access to Dancemaxing, new sound packs, and Android launch updates. Takes 10 seconds.">
+<meta property="og:title" content="Join the Dancemaxing Waitlist">
+<meta property="og:description" content="Dancers are DJs. Register for early access, new packs, and launch drops.">
+<meta property="og:image" content="/assets/icon-1024.png">
+<meta name="theme-color" content="#08060f">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="funnel-page">
+  <main class="funnel-wrap">
+    <div class="funnel-top">
+      <a class="brand" href="/"><img src="/assets/apple-touch-icon.png" alt="Dancemaxing icon">Dancemaxing</a>
+      <a class="btn ghost" href="/join/" style="padding:10px 14px;font-size:13px;">Join Beta</a>
+    </div>
+
+    <section class="funnel-hero">
+      <p class="label rise"><span class="live-dot"></span> Waitlist &middot; 10 sec</p>
+      <h1 class="rise d1">Get in before<span class="accent">the drop.</span></h1>
+      <p class="rise d2">Leave your email for App Store launch access, new sound packs, and Android updates. Zero spam.</p>
+    </section>
+
+    <section class="funnel-card rise d3">
+      <form id="waitlist-form" novalidate>
+        <div class="field">
+          <label for="wl-email">Email</label>
+          <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@domain.com" required>
+        </div>
+
+        <div class="field">
+          <label>I am a</label>
+          <div class="chip-row cols-4" id="role-group" role="group" aria-label="Role">
+            <button type="button" class="chip-btn active" data-value="dancer">Dancer</button>
+            <button type="button" class="chip-btn" data-value="dj">DJ</button>
+            <button type="button" class="chip-btn" data-value="both">Both</button>
+            <button type="button" class="chip-btn" data-value="producer">Producer</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>My phone</label>
+          <div class="chip-row" id="platform-group" role="group" aria-label="Phone platform">
+            <button type="button" class="chip-btn active" data-value="ios">iPhone</button>
+            <button type="button" class="chip-btn" data-value="android">Android</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="wl-handle">Instagram or TikTok (optional)</label>
+          <input id="wl-handle" name="handle" type="text" autocomplete="off" autocapitalize="none" placeholder="@yourhandle">
+        </div>
+
+        <button class="btn btn-block" id="wl-submit" type="submit">
+          <span class="dot"></span>Save My Spot
+        </button>
+        <p class="funnel-note" id="wl-error" style="color:#ff8a65;display:none;"></p>
+        <p class="funnel-note">Private by default. We only email about Dancemaxing drops.</p>
+      </form>
+
+      <div class="success-box" id="wl-success">
+        <span class="success-badge">You are on the list</span>
+        <h2>Spot saved.</h2>
+        <p id="wl-success-copy">We saved your info and will reach out before the next drop.</p>
+        <a class="btn btn-block" id="wl-tf-btn" href="https://testflight.apple.com/join/KRHVvptA" rel="noopener">
+          <span class="dot"></span>On iPhone? Join Beta Now
+        </a>
+        <a class="btn ghost btn-block" id="wl-mail-btn" href="/links/" style="margin-top:10px;">Back to All Links</a>
+      </div>
+    </section>
+
+    <div class="link-stack" style="margin-top:14px;">
+      <a class="link-tile" href="/join/">
+        <div>
+          <span class="title">Already on iPhone?</span>
+          <span class="sub">Skip the wait and dance on TestFlight right now</span>
+        </div>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="funnel-foot">
+    <a href="/">Home</a>
+    <a href="/links/">Links</a>
+    <a href="/join/">Join Beta</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+  </footer>
+
+<script>
+(function () {
+  var SB_URL = "https://ndhrdyhdcwwzpkabrnen.supabase.co/rest/v1/rpc/dancemaxing_waitlist_join";
+  var SB_KEY = "sb_publishable_iJ2AqL0pxK8Dpq6T7J5zqw_hbNnGw_h";
+  var state = { role: "dancer", platform: "ios" };
+
+  function bindGroup(id, key) {
+    var group = document.getElementById(id);
+    if (!group) return;
+    group.addEventListener("click", function (e) {
+      var btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      Array.prototype.forEach.call(group.querySelectorAll(".chip-btn"), function (b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      state[key] = btn.getAttribute("data-value");
+    });
+  }
+  bindGroup("role-group", "role");
+  bindGroup("platform-group", "platform");
+
+  var form = document.getElementById("waitlist-form");
+  var errEl = document.getElementById("wl-error");
+  var submitBtn = document.getElementById("wl-submit");
+  var successBox = document.getElementById("wl-success");
+  var successCopy = document.getElementById("wl-success-copy");
+  var tfBtn = document.getElementById("wl-tf-btn");
+  var mailBtn = document.getElementById("wl-mail-btn");
+
+  var params = new URLSearchParams(window.location.search);
+  var src = params.get("src") || document.referrer || "direct";
+
+  function showSuccess(payload, viaEmail) {
+    form.style.display = "none";
+    successBox.classList.add("show");
+    if (payload.platform === "android") {
+      tfBtn.style.display = "none";
+    }
+    if (viaEmail) {
+      var subject = encodeURIComponent("Dancemaxing Waitlist Signup");
+      var body = encodeURIComponent(
+        "Email: " + payload.email + "\n" +
+        "Role: " + payload.role + "\n" +
+        "Platform: " + payload.platform + "\n" +
+        "Handle: " + (payload.handle || "none") + "\n" +
+        "Source: " + payload.source
+      );
+      successCopy.textContent = "Tap below to confirm your spot in one send while we finish opening direct signups.";
+      mailBtn.textContent = "Send Confirmation Email";
+      mailBtn.href = "mailto:support@dancemaxing.com?subject=" + subject + "&body=" + body;
+    } else {
+      successCopy.textContent = "Saved for " + payload.email + ". Watch your inbox for the next drop.";
+    }
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    errEl.style.display = "none";
+    var email = (document.getElementById("wl-email").value || "").trim().toLowerCase();
+    var handle = (document.getElementById("wl-handle").value || "").trim();
+    if (!email || email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+      errEl.textContent = "Enter a valid email address.";
+      errEl.style.display = "block";
+      return;
+    }
+    var payload = {
+      email: email,
+      role: state.role,
+      platform: state.platform,
+      handle: handle || null,
+      source: String(src).slice(0, 120)
+    };
+    try {
+      localStorage.setItem("dancemaxing_waitlist", JSON.stringify(payload));
+    } catch (_) {}
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Saving...";
+
+    try {
+      var res = await fetch(SB_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SB_KEY,
+          "Authorization": "Bearer " + SB_KEY
+        },
+        body: JSON.stringify({
+          p_email: payload.email,
+          p_role: payload.role,
+          p_platform: payload.platform,
+          p_handle: payload.handle,
+          p_source: payload.source
+        })
+      });
+      if (res.ok) {
+        showSuccess(payload, false);
+        return;
+      }
+    } catch (_) {}
+
+    showSuccess(payload, true);
+  });
+})();
+</script>
+</body>
+</html>
