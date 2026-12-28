@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dancemaxing: move and the music follows</title>
-<meta name="description" content="Dancemaxing turns your movement into music on one iPhone. Stand in front of the camera, move, and the beat follows you. Record the take and keep it.">
-<meta property="og:title" content="Dancemaxing">
-<meta property="og:description" content="Move and the music follows. One iPhone, no account.">
+<title>Dancemaxing: Dancers Are DJs</title>
+<meta name="description" content="Dancemaxing turns dancers into DJs on one iPhone. Prop your phone up, move your body, and live music follows every bar. Free on TestFlight.">
+<meta property="og:title" content="Dancemaxing: Dancers Are DJs">
+<meta property="og:description" content="Your body is the instrument. Live beats follow every move on one iPhone.">
 <meta property="og:image" content="/assets/icon-1024.png">
 <meta name="theme-color" content="#0a0814">
 <link rel="icon" href="/assets/favicon.png">
@@ -18,9 +18,10 @@
 </head>
 <body>
 <header class="wrap top">
-  <a class="brand" href="/"><img src="/assets/apple-touch-icon.png" alt="">Dancemaxing</a>
+  <a class="brand" href="/"><img src="/assets/apple-touch-icon.png" alt="Dancemaxing icon">Dancemaxing</a>
   <nav>
-    <a class="hide-sm" href="#how">How it works</a>
+    <a class="hide-sm" href="#instrument">Instrument</a>
+    <a class="hide-sm" href="#packs">Sound Packs</a>
     <a href="/support/">Support</a>
     <a href="/privacy/">Privacy</a>
     <a href="/terms/">Terms</a>
@@ -28,58 +29,94 @@
 </header>
 
 <main>
-  <div class="wrap hero">
+  <section class="wrap hero">
     <div>
-      <p class="label rise">iPhone app &middot; public beta</p>
-      <h1 class="rise d1">Move.<span class="follow">The music follows.</span></h1>
-      <p class="lede rise d2">Stand in front of your phone and start moving. Dancemaxing reads your body through the camera and plays the beat with you. Record the take and keep it.</p>
+      <p class="label rise"><span class="live-dot"></span> Public Beta &middot; One iPhone</p>
+      <h1 class="rise d1">Dancers<span class="follow">Are DJs.</span></h1>
+      <p class="lede rise d2">Prop your iPhone up, step back, and move. Your body conducts the beat in real time. Record the take, save the song, and keep every frame on your phone.</p>
       <div class="cta-row rise d3">
-        <!-- BETA_LINK: set href and remove aria-disabled once the public TestFlight group serves the public build. -->
-        <a class="btn" id="beta" aria-disabled="true"><span class="dot"></span>Beta on TestFlight soon</a>
-        <a class="btn ghost" href="#how">See how it works</a>
+        <a class="btn" href="https://testflight.apple.com/join/KRHVvptA" rel="noopener"><span class="dot"></span>Join Free Beta on TestFlight</a>
+        <a class="btn ghost" href="#instrument">How it plays</a>
+      </div>
+      <div class="trust-row rise d4">
+        <span>No account required</span>
+        <span>&bull;</span>
+        <span>7 free sound packs</span>
+        <span>&bull;</span>
+        <span>Video stays on device</span>
       </div>
     </div>
 
     <div class="stage rise d4" aria-hidden="true">
-      <span class="label tag">body &rarr; beat</span>
-      <svg viewBox="0 0 400 500">
-        <path class="wave b" d="M10 430 C 70 380, 130 480, 200 430 S 330 380, 390 430"/>
-        <path class="wave" d="M10 455 C 70 405, 130 505, 200 455 S 330 405, 390 455"/>
+      <div class="stage-top">
+        <span class="pill-live">ACT 03 &middot; CLIMAX</span>
+        <span class="label">124 BPM</span>
+      </div>
+      <svg viewBox="0 0 400 440">
+        <defs>
+          <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00ff88"/>
+            <stop offset="50%" stop-color="#8b5cf6"/>
+            <stop offset="100%" stop-color="#ff6b35"/>
+          </linearGradient>
+        </defs>
+        <path class="wave b" d="M12 370 C 70 310, 140 420, 200 365 S 330 310, 388 370"/>
+        <path class="wave" d="M12 396 C 72 340, 138 438, 200 392 S 330 340, 388 396" stroke="url(#waveGrad)"/>
         <g class="body">
-          <circle class="joint" cx="200" cy="96" r="22" fill-opacity="0.18" stroke="var(--mint)" stroke-width="3"/>
-          <line class="bone" x1="200" y1="120" x2="200" y2="260"/>
-          <line class="bone" x1="160" y1="150" x2="240" y2="150"/>
-          <g class="arm-l"><line class="bone" x1="160" y1="150" x2="96" y2="214"/><circle class="joint" cx="96" cy="214" r="7"/></g>
-          <g class="arm-r"><line class="bone" x1="240" y1="150" x2="304" y2="214"/><circle class="joint" cx="304" cy="214" r="7"/></g>
-          <line class="bone" x1="200" y1="260" x2="164" y2="360"/>
-          <line class="bone" x1="200" y1="260" x2="236" y2="360"/>
-          <circle class="joint" cx="160" cy="150" r="6"/><circle class="joint" cx="240" cy="150" r="6"/>
-          <circle class="joint" cx="200" cy="260" r="6"/>
-          <circle class="joint" cx="164" cy="360" r="7"/><circle class="joint" cx="236" cy="360" r="7"/>
+          <circle class="joint-ring" cx="200" cy="88" r="23"/>
+          <line class="bone" x1="200" y1="112" x2="200" y2="246"/>
+          <line class="bone" x1="158" y1="142" x2="242" y2="142"/>
+          <g class="arm-l"><line class="bone" x1="158" y1="142" x2="92" y2="206"/><circle class="joint" cx="92" cy="206" r="7"/></g>
+          <g class="arm-r"><line class="bone" x1="242" y1="142" x2="308" y2="206"/><circle class="joint" cx="308" cy="206" r="7"/></g>
+          <line class="bone" x1="200" y1="246" x2="162" y2="338"/>
+          <line class="bone" x1="200" y1="246" x2="238" y2="338"/>
+          <circle class="joint" cx="158" cy="142" r="6"/><circle class="joint" cx="242" cy="142" r="6"/>
+          <circle class="joint" cx="200" cy="246" r="6"/>
+          <circle class="joint" cx="162" cy="338" r="7"/><circle class="joint" cx="238" cy="338" r="7"/>
         </g>
       </svg>
-      <span class="readout">raise arms &middot; energy up</span>
-    </div>
-  </div>
-
-  <section class="block" id="how">
-    <div class="wrap">
-      <p class="label">Your body is the instrument</p>
-      <h2>Four moves run the music.</h2>
-      <p class="intro">No buttons while you dance. The camera sees the move and the music answers right away.</p>
-      <div class="moves">
-        <div class="move"><span class="n">01</span><div><h3>Wave</h3><p>sweeps the filter</p></div></div>
-        <div class="move"><span class="n">02</span><div><h3>Raise arms</h3><p>builds the energy</p></div></div>
-        <div class="move"><span class="n">03</span><div><h3>Bounce</h3><p>drives the tempo</p></div></div>
-        <div class="move"><span class="n">04</span><div><h3>Punch</h3><p>drops the beat</p></div></div>
+      <div class="stage-bars">
+        <span style="height:26%"></span><span style="height:48%"></span><span style="height:34%"></span>
+        <span style="height:72%"></span><span style="height:92%"></span><span style="height:64%"></span>
+        <span style="height:80%"></span><span style="height:100%"></span><span style="height:58%"></span>
+        <span style="height:44%"></span><span style="height:86%"></span><span style="height:68%"></span>
       </div>
-      <div class="genres">
-        <span class="genre"><b>House</b>four on the floor</span>
-        <span class="genre"><b>Techno</b>industrial pulse</span>
-        <span class="genre"><b>Ambient</b>slow pads</span>
-        <span class="genre"><b>Jazz</b>swing, warm tones</span>
-        <span class="genre"><b>Hip Hop</b>boom bap, heavy bass</span>
-        <span class="genre"><b>Afrobeat</b>polyrhythm, percussion</span>
+      <span class="readout">arms up &middot; melody open</span>
+    </div>
+  </section>
+
+  <section class="block" id="instrument">
+    <div class="wrap">
+      <p class="label">The body is the deck</p>
+      <h2>Four layers. Zero buttons while you dance.</h2>
+      <p class="intro">No screens to tap mid-groove. The camera reads how you move on-device and shapes drums, bass, harmony, and texture around your energy.</p>
+      <div class="deck-grid">
+        <div class="deck-card"><span class="idx">01</span><h3>Arms</h3><p>Lift and sweep to open melodies, filters, and stereo space.</p><span class="role mint">MELODY</span></div>
+        <div class="deck-card"><span class="idx">02</span><h3>Hips</h3><p>Lock into the pocket to drive basslines and groove swing.</p><span class="role violet">BASS</span></div>
+        <div class="deck-card"><span class="idx">03</span><h3>Legs</h3><p>Bounce and drop to trigger kick weight, punches, and fills.</p><span class="role ember">DRUMS</span></div>
+        <div class="deck-card"><span class="idx">04</span><h3>Stillness</h3><p>Freeze to strip the drums back and set up the next drop.</p><span class="role ink">BREAK</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="packs">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">In-app Sound Store</p>
+          <h2>Seven free live sound packs.</h2>
+          <p class="intro">Start instantly with House. Download six more commercial-safe packs right inside Profile &rarr; Sound, verified with SHA-256 on device.</p>
+        </div>
+        <a class="btn ghost" href="https://github.com/Diomandeee/dancemaxing-packs/releases/tag/packs-v1" rel="noopener">Browse Pack Release</a>
+      </div>
+      <div class="pack-grid">
+        <div class="pack-tile"><b>House</b><span>124 BPM &middot; Included</span></div>
+        <div class="pack-tile"><b>Deep House</b><span>125 BPM &middot; 69 MB</span></div>
+        <div class="pack-tile"><b>Boom Bap</b><span>88 BPM &middot; 210 MB</span></div>
+        <div class="pack-tile"><b>Electro</b><span>140 BPM &middot; 138 MB</span></div>
+        <div class="pack-tile"><b>Breaks</b><span>145 BPM &middot; 134 MB</span></div>
+        <div class="pack-tile"><b>Ghetto House</b><span>140 BPM &middot; 58 MB</span></div>
+        <div class="pack-tile"><b>Juke</b><span>130 BPM &middot; 61 MB</span></div>
       </div>
     </div>
   </section>
@@ -87,26 +124,36 @@
   <section class="block">
     <div class="wrap split">
       <div>
-        <p class="label">One phone</p>
-        <h2>Set it down. Step back. Play.</h2>
+        <p class="label">Built like a song, not a loop</p>
+        <h2>Every dance becomes a track you can keep.</h2>
+        <p class="intro">A live 5-act timeline tracks your set from Setup to Escalation, Bridge, Climax, and Outro. Tap Save Song anytime to keep the music, MIDI, and take.</p>
       </div>
-      <ol class="steps">
-        <li><div><h3>Pick a sound</h3><p>Choose a genre. You can switch any time while you move.</p></div></li>
-        <li><div><h3>Tap play and move</h3><p>Prop the phone up, stand where the camera sees all of you, and go.</p></div></li>
-        <li><div><h3>Record the take</h3><p>Video and sound land in your Library on the phone. Save the ones you like to Photos.</p></div></li>
-      </ol>
+      <div class="act-card">
+        <div class="act-row"><span class="act-bar mint" style="width:36%"></span><b>SETUP</b></div>
+        <div class="act-row"><span class="act-bar cyan" style="width:62%"></span><b>ESCALATION</b></div>
+        <div class="act-row"><span class="act-bar violet" style="width:45%"></span><b>BRIDGE</b></div>
+        <div class="act-row"><span class="act-bar ember" style="width:94%"></span><b>CLIMAX</b></div>
+        <div class="act-row"><span class="act-bar ink" style="width:30%"></span><b>OUTRO</b></div>
+      </div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
-      <p class="label">Straight answers</p>
-      <h2>Yours, on your phone.</h2>
+      <p class="label">Yours by default</p>
+      <h2>Private, fast, and built for real dancers.</h2>
       <div class="facts">
-        <div class="fact"><h3>No account</h3><p>Open it and play. There is nothing to sign up for.</p></div>
-        <div class="fact"><h3>Stays on the phone</h3><p>The camera is read on the phone. Your takes are saved on the phone. Nothing is sent to us.</p></div>
-        <div class="fact"><h3>Free beta</h3><p>The beta runs on Apple's TestFlight. Tell us what breaks and what you want next.</p></div>
+        <div class="fact"><h3>No account wall</h3><p>Open the app and start moving in seconds. Optional Sign in with Apple syncs only your name, streak, and takes count.</p></div>
+        <div class="fact"><h3>Stays on your phone</h3><p>Camera pose reading runs locally on Apple Silicon. Your video and voice notes never leave your iPhone.</p></div>
+        <div class="fact"><h3>Challenge friends</h3><p>Track daily groove streaks, save 4K takes to Photos, and share your sets straight from the post-take screen.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="block cta-band">
+    <div class="wrap cta-inner">
+      <h2>Step back. Move. Drop the beat.</h2>
+      <a class="btn" href="https://testflight.apple.com/join/KRHVvptA" rel="noopener"><span class="dot"></span>Get Dancemaxing on TestFlight</a>
     </div>
   </section>
 </main>
@@ -114,7 +161,13 @@
 <footer>
   <div class="wrap">
     <span>Dancemaxing &middot; made in Miami</span>
-    <nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://www.instagram.com/dance.maxing/" rel="me">Instagram</a><a href="https://www.tiktok.com/@dance.maxing" rel="me">TikTok</a></nav>
+    <nav>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="https://www.instagram.com/dance.maxing/" rel="me">Instagram</a>
+      <a href="https://www.tiktok.com/@dance.maxing" rel="me">TikTok</a>
+    </nav>
   </div>
 </footer>
 </body>
