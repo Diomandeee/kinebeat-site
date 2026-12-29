@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <meta property="og:title" content="Dancemaxing: Dancers Are DJs">
 <meta property="og:description" content="Your body is the instrument. Live beats follow every move on one iPhone.">
 <meta property="og:image" content="/assets/icon-1024.png">
-<meta name="theme-color" content="#07050d">
+<meta name="theme-color" content="#f7f4ea" id="themeColorMeta">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,8 +19,9 @@
 <body class="deck-body">
 
 <header class="deck-hud-top">
-  <a class="brand" href="#s1"><img src="/assets/apple-touch-icon.png" alt="Dancemaxing icon">Dancemaxing</a>
+  <a class="brand" href="#s1"><img src="/assets/vinyl-logo.png" alt="Dancemaxing logo">Dancemaxing</a>
   <div class="deck-top-actions">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">Dark</button>
     <a class="deck-pill-link" href="/links/">Links</a>
     <a class="deck-pill-cta" href="/join/">Join Beta</a>
   </div>
@@ -208,7 +209,27 @@
   function go(i) {
     current = Math.max(0, Math.min(total - 1, i));
     track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
-    sync();
+    // Theme toggle: defaults to Light Mode, remembers user's choice
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var themeMeta = document.getElementById("themeColorMeta");
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    if (themeBtn) themeBtn.textContent = t === "light" ? "Dark" : "Light";
+    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f7f4ea" : "#0b0914");
+  }
+  var savedTheme = "light";
+  try { savedTheme = localStorage.getItem("dm_theme") || "light"; } catch (_) {}
+  applyTheme(savedTheme === "dark" ? "dark" : "light");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("dm_theme", next); } catch (_) {}
+    });
+  }
+
+  sync();
   }
   function sync() {
     dots.forEach(function (d, idx) { d.classList.toggle("active", idx === current); });
@@ -272,6 +293,26 @@
       track.scrollLeft += e.deltaY;
     }
   }, { passive: false });
+
+  // Theme toggle: defaults to Light Mode, remembers user's choice
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var themeMeta = document.getElementById("themeColorMeta");
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    if (themeBtn) themeBtn.textContent = t === "light" ? "Dark" : "Light";
+    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f7f4ea" : "#0b0914");
+  }
+  var savedTheme = "light";
+  try { savedTheme = localStorage.getItem("dm_theme") || "light"; } catch (_) {}
+  applyTheme(savedTheme === "dark" ? "dark" : "light");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("dm_theme", next); } catch (_) {}
+    });
+  }
 
   sync();
 })();

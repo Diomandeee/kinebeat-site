@@ -1,20 +1,37 @@
-/* Dancemaxing site — Beat Sprite identity. Midnight indigo, coral-ember, warm cream & electric cyan. */
-:root {
-  --ground: #0b0914;
-  --ground-2: #151123;
-  --card: rgba(247, 244, 234, 0.045);
-  --line: rgba(247, 244, 234, 0.12);
-  --ink: #f7f4ea;
-  --ink-dim: rgba(247, 244, 234, 0.72);
-  --ink-faint: rgba(247, 244, 234, 0.44);
+/* Dancemaxing site — Beat Sprite & Vinyl Body identity. Light mode default, full dark mode toggle. */
+:root,
+html[data-theme="light"] {
+  --ground: #f7f4ea;
+  --ground-2: #ede7d6;
+  --card: rgba(11, 9, 20, 0.045);
+  --line: rgba(11, 9, 20, 0.14);
+  --ink: #0b0914;
+  --ink-dim: rgba(11, 9, 20, 0.72);
+  --ink-faint: rgba(11, 9, 20, 0.48);
+  --hud-fade: rgba(247, 244, 234, 0.90);
   --mint: #ff5e3a;
-  --cyan: #38bdf8;
-  --violet: #ff8a5b;
+  --cyan: #0ea5e9;
+  --violet: #ff7a4d;
   --ember: #ff5e3a;
   --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(18px, 4vw, 56px);
   --max: 1180px;
+}
+
+html[data-theme="dark"] {
+  --ground: #0b0914;
+  --ground-2: #151123;
+  --card: rgba(247, 244, 234, 0.055);
+  --line: rgba(247, 244, 234, 0.14);
+  --ink: #f7f4ea;
+  --ink-dim: rgba(247, 244, 234, 0.72);
+  --ink-faint: rgba(247, 244, 234, 0.44);
+  --hud-fade: rgba(11, 9, 20, 0.88);
+  --mint: #ff5e3a;
+  --cyan: #38bdf8;
+  --violet: #ff8a5b;
+  --ember: #ff5e3a;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -453,9 +470,20 @@ footer nav a { color: var(--ink-dim); }
   align-items: center;
   justify-content: space-between;
   padding: max(14px, env(safe-area-inset-top, 0px)) clamp(18px, 4vw, 44px) 12px;
-  background: linear-gradient(to bottom, rgba(7, 5, 13, 0.85), transparent);
+  background: linear-gradient(to bottom, var(--hud-fade), transparent);
 }
-.deck-top-actions { display: flex; align-items: center; gap: 10px; }
+.theme-toggle {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+.deck-top-actions { display: flex; align-items: center; gap: 8px; }
 .deck-pill-link {
   font-family: var(--mono);
   font-size: 13px;
@@ -561,14 +589,14 @@ footer nav a { color: var(--ink-dim); }
   justify-content: center;
   gap: 16px;
   padding: 14px 20px max(18px, env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, rgba(7, 5, 13, 0.88), transparent);
+  background: linear-gradient(to top, var(--hud-fade), transparent);
 }
 .deck-dots { display: flex; align-items: center; gap: 8px; }
 .deck-dot {
   width: 9px; height: 9px;
   border-radius: 999px;
   border: 0;
-  background: rgba(243, 240, 255, 0.25);
+  background: var(--line);
   cursor: pointer;
   padding: 0;
   transition: width 0.2s ease, background 0.2s ease;
