@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dancemaxing: Dancers Are DJs</title>
-<meta name="description" content="Dancers Are DJs. Your body conducts live music on one iPhone.">
+<meta name="description" content="Dancers Are DJs. The body is the instrument. Live music that moves with you on one iPhone.">
 <meta property="og:title" content="Dancemaxing: Dancers Are DJs">
-<meta property="og:description" content="Your body is the instrument. Move and hear the beat follow.">
+<meta property="og:description" content="The body is the instrument. Move and hear live music follow.">
 <meta property="og:image" content="/assets/icon-1024.png">
 <meta name="theme-color" content="#f7f4ea" id="themeColorMeta">
 <link rel="icon" href="/assets/favicon.png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261228f">
+<link rel="stylesheet" href="/assets/site.css?v=20261228g">
 </head>
 <body class="deck-body">
 
@@ -31,7 +31,7 @@
 
 <main class="deck-track" id="deck" aria-label="Dancemaxing deck">
 
-  <!-- SLIDE 1: HERO (visual equalizer) -->
+  <!-- SLIDE 1: HERO -->
   <section class="slide" id="s1">
     <div class="slide-inner hero-slide">
       <div class="viz-row" aria-hidden="true">
@@ -48,7 +48,8 @@
         <span class="viz-bar" style="--h:78%;--d:0.1s"></span>
         <span class="viz-bar" style="--h:48%;--d:0.2s"></span>
       </div>
-      <h1>Dancers<span class="follow">Are DJs.</span></h1>
+      <h1 class="hero-mega">Dancers<span class="follow">Are DJs.</span></h1>
+      <p class="hero-sub">The body is the instrument. Real music, performed live with zero controller.</p>
       <div class="cta-row">
         <a class="btn" href="/waitlist/">Get Early Access</a>
         <a class="btn ghost" href="/join/">Try Beta</a>
@@ -86,45 +87,33 @@
     </div>
   </section>
 
-  <!-- SLIDE 3: INTERACTIVE SOUND PACK ALBUM COVERS -->
-  <section class="slide" id="s3">
+  <!-- SLIDE 3: PLAYABLE SOUND PACKS -->
+  <section class="slide slide-packs-wrap" id="s3">
     <div class="slide-inner">
-      <h2>Tap a cover to hear it.</h2>
+      <h2 class="packs-heading">Tap a cover to hear it.</h2>
       <div class="album-shelf">
-        <button class="album-btn p-house" type="button" data-bpm="124" data-style="house"><b>House</b><span>124</span><em>&#9654;</em></button>
-        <button class="album-btn p-deep" type="button" data-bpm="125" data-style="house"><b>Deep</b><span>125</span><em>&#9654;</em></button>
-        <button class="album-btn p-boom" type="button" data-bpm="88" data-style="boombap"><b>Boom Bap</b><span>88</span><em>&#9654;</em></button>
-        <button class="album-btn p-electro" type="button" data-bpm="140" data-style="house"><b>Electro</b><span>140</span><em>&#9654;</em></button>
-        <button class="album-btn p-breaks" type="button" data-bpm="145" data-style="breaks"><b>Breaks</b><span>145</span><em>&#9654;</em></button>
-        <button class="album-btn p-juke" type="button" data-bpm="130" data-style="juke"><b>Juke</b><span>130</span><em>&#9654;</em></button>
+        <button class="album-btn p-house" type="button" data-bpm="124"><b>House</b><span>124 BPM</span><em>&#9654;</em></button>
+        <button class="album-btn p-deep" type="button" data-bpm="125"><b>Deep</b><span>125 BPM</span><em>&#9654;</em></button>
+        <button class="album-btn p-boom" type="button" data-bpm="88"><b>Boom Bap</b><span>88 BPM</span><em>&#9654;</em></button>
+        <button class="album-btn p-electro" type="button" data-bpm="140"><b>Electro</b><span>140 BPM</span><em>&#9654;</em></button>
+        <button class="album-btn p-breaks" type="button" data-bpm="145"><b>Breaks</b><span>145 BPM</span><em>&#9654;</em></button>
+        <button class="album-btn p-juke" type="button" data-bpm="130"><b>Juke</b><span>130 BPM</span><em>&#9654;</em></button>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: 5-ACT VISUAL ARC -->
+  <!-- SLIDE 4: VISION & JOIN -->
   <section class="slide" id="s4">
-    <div class="slide-inner">
-      <h2>5-act song. Live.</h2>
-      <div class="act-card visual-acts">
-        <div class="act-row"><span class="act-bar mint" style="width:36%"></span><b>SETUP</b></div>
-        <div class="act-row"><span class="act-bar cyan" style="width:62%"></span><b>BUILD</b></div>
-        <div class="act-row"><span class="act-bar violet" style="width:45%"></span><b>BRIDGE</b></div>
-        <div class="act-row"><span class="act-bar ember" style="width:94%"></span><b>CLIMAX</b></div>
-        <div class="act-row"><span class="act-bar ink" style="width:30%"></span><b>OUTRO</b></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 5: GO -->
-  <section class="slide" id="s5">
     <div class="slide-inner cta-inner" style="text-align:center;">
-      <img class="end-icon" src="/assets/icon-1024.png" alt="Beat Sprite" width="110" height="110">
-      <h2>Drop the beat.</h2>
+      <img class="end-icon" src="/assets/icon-1024.png" alt="Beat Sprite" width="96" height="96">
+      <p class="label">The Vision</p>
+      <h2>Move the body.<span class="follow">Play the room.</span></h2>
+      <p class="vision-copy">Everyone who dances should feel what it is to conduct the sound. Dancemaxing turns movement into live music, right from your phone.</p>
       <div class="cta-row" style="justify-content:center;">
         <a class="btn" href="/waitlist/">Get Early Access</a>
         <a class="btn ghost" href="/join/">Try Beta</a>
       </div>
-      <p class="trust-line">On-device AI &middot; Zero ads &middot; Private by default</p>
+      <p class="trust-line">Private &middot; On-device &middot; Zero ads</p>
       <div class="slide-legal">
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
@@ -142,9 +131,8 @@
     <button class="deck-dot" data-i="1" aria-label="Slide 2"></button>
     <button class="deck-dot" data-i="2" aria-label="Slide 3"></button>
     <button class="deck-dot" data-i="3" aria-label="Slide 4"></button>
-    <button class="deck-dot" data-i="4" aria-label="Slide 5"></button>
   </div>
-  <span class="deck-count" id="count">01 / 05</span>
+  <span class="deck-count" id="count">01 / 04</span>
   <button class="deck-arrow" id="nextBtn" aria-label="Next slide">&rarr;</button>
 </nav>
 
@@ -211,7 +199,7 @@
   var peeker = document.getElementById("spritePeeker");
   var bubble = document.getElementById("spriteBubble");
   var peekBubble = document.getElementById("peekBubble");
-  var tips = ["Slide right →", "Move = mix!", "Tap a cover!", "Every set = a song.", "Ready?"];
+  var tips = ["Your body is the instrument.", "Move = mix!", "Tap a cover to play.", "Ready to drop the beat?"];
   var total = dots.length;
   var current = 0;
 

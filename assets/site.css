@@ -818,9 +818,42 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .trust-line { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); margin-top: -6px; }
 
 @media (max-width: 640px) {
-  .album-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .album-btn { padding: 14px; }
+  .album-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .album-btn { aspect-ratio: 1.28 / 1; padding: 14px; border-radius: 18px; }
+  .album-btn em { width: 34px; height: 34px; right: 12px; bottom: 12px; }
+  .slide-packs-wrap { padding-top: 86px !important; padding-bottom: 84px !important; align-items: start; }
+  .packs-heading { font-size: clamp(26px, 7vw, 32px) !important; margin-top: 0 !important; }
   .viz-row { height: 56px; gap: 6px; }
   .viz-bar { width: 10px; }
 }
+
+.hero-mega {
+  font-size: clamp(60px, 15vw, 134px) !important;
+  line-height: 0.88 !important;
+  letter-spacing: -0.048em !important;
+  margin-top: 0 !important;
+}
+.hero-sub {
+  margin-top: 16px;
+  max-width: 30ch;
+  font-size: clamp(17px, 2.2vw, 21px);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink-dim);
+}
+.vision-copy {
+  max-width: 40ch;
+  margin: 4px auto 0;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
+/* Richer, punchier album cover gradients on Light & Dark modes */
+.p-house   { background: linear-gradient(135deg, #00c48c, #0f4c4c) !important; }
+.p-deep    { background: linear-gradient(135deg, #2563eb, #1e1b4b) !important; }
+.p-boom    { background: linear-gradient(135deg, #ea580c, #431407) !important; }
+.p-electro { background: linear-gradient(135deg, #7c3aed, #2e1065) !important; }
+.p-breaks  { background: linear-gradient(135deg, #e11d48, #4c0519) !important; }
+.p-juke    { background: linear-gradient(135deg, #0ea5e9, #082f49) !important; }
 
