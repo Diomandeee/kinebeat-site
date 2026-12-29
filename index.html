@@ -128,6 +128,62 @@
   <button class="deck-arrow" id="nextBtn" aria-label="Next slide">&rarr;</button>
 </nav>
 
+<!-- Flying Beat Sprite mascot on coral-ember vinyl saucer -->
+<button class="sprite-flyer" id="spriteFlyer" type="button" aria-label="Beat Sprite helper">
+  <span class="sprite-bubble" id="spriteBubble" role="status">Slide right to explore!</span>
+  <svg class="sprite-svg" viewBox="0 0 120 120" width="88" height="88" aria-hidden="true">
+    <!-- Vinyl Saucer -->
+    <g class="sprite-saucer">
+      <ellipse cx="60" cy="94" rx="46" ry="13" fill="#ff5e3a" stroke="#0b0914" stroke-width="3"/>
+      <ellipse cx="60" cy="92" rx="34" ry="8.5" fill="none" stroke="#f7f4ea" stroke-width="1.5" opacity="0.65"/>
+      <ellipse cx="60" cy="91" rx="14" ry="4" fill="#f7f4ea" stroke="#0b0914" stroke-width="2"/>
+      <circle cx="60" cy="91" r="2.2" fill="#0b0914"/>
+      <path d="M12 86 Q10 95 16 101" stroke="#38bdf8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M108 86 Q110 95 104 101" stroke="#38bdf8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- Cute Headphones + Beat Sprite Body -->
+    <g class="sprite-head">
+      <path d="M31 54 C31 28 89 28 89 54" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+      <rect x="23" y="48" width="12" height="22" rx="6" fill="#38bdf8" stroke="#0b0914" stroke-width="2.5"/>
+      <rect x="85" y="48" width="12" height="22" rx="6" fill="#38bdf8" stroke="#0b0914" stroke-width="2.5"/>
+      <rect x="33" y="34" width="54" height="50" rx="26" fill="#f7f4ea" stroke="#0b0914" stroke-width="3"/>
+      <!-- Bouncy feet -->
+      <ellipse cx="47" cy="83" rx="7" ry="4.5" fill="#f7f4ea" stroke="#0b0914" stroke-width="2.5"/>
+      <ellipse cx="73" cy="83" rx="7" ry="4.5" fill="#f7f4ea" stroke="#0b0914" stroke-width="2.5"/>
+      <!-- Eyes + cheeks + smile -->
+      <g class="sprite-eyes">
+        <circle cx="49" cy="57" r="4.8" fill="#0b0914"/>
+        <circle cx="71" cy="57" r="4.8" fill="#0b0914"/>
+        <circle cx="47.5" cy="55.5" r="1.6" fill="#ffffff"/>
+        <circle cx="69.5" cy="55.5" r="1.6" fill="#ffffff"/>
+      </g>
+      <ellipse cx="40" cy="64" rx="4.5" ry="2.6" fill="#ff5e3a" opacity="0.32"/>
+      <ellipse cx="80" cy="64" rx="4.5" ry="2.6" fill="#ff5e3a" opacity="0.32"/>
+      <path d="M54 66 Q60 73 66 66" fill="#0b0914" stroke="#0b0914" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </svg>
+</button>
+
+<!-- Peeking Beat Sprite (no saucer) from bottom corner -->
+<button class="sprite-peeker" id="spritePeeker" type="button" aria-label="Beat Sprite tip">
+  <span class="sprite-bubble peek-bubble" id="peekBubble">Tap me for a tip!</span>
+  <svg viewBox="0 0 120 90" width="76" height="58" aria-hidden="true">
+    <path d="M31 54 C31 28 89 28 89 54" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+    <rect x="23" y="48" width="12" height="22" rx="6" fill="#38bdf8" stroke="#0b0914" stroke-width="2.5"/>
+    <rect x="85" y="48" width="12" height="22" rx="6" fill="#38bdf8" stroke="#0b0914" stroke-width="2.5"/>
+    <rect x="33" y="34" width="54" height="54" rx="26" fill="#f7f4ea" stroke="#0b0914" stroke-width="3"/>
+    <g class="sprite-eyes">
+      <circle cx="49" cy="58" r="4.8" fill="#0b0914"/>
+      <circle cx="71" cy="58" r="4.8" fill="#0b0914"/>
+      <circle cx="47.5" cy="56.5" r="1.6" fill="#ffffff"/>
+      <circle cx="69.5" cy="56.5" r="1.6" fill="#ffffff"/>
+    </g>
+    <ellipse cx="40" cy="65" rx="4.5" ry="2.6" fill="#ff5e3a" opacity="0.32"/>
+    <ellipse cx="80" cy="65" rx="4.5" ry="2.6" fill="#ff5e3a" opacity="0.32"/>
+    <path d="M54 67 Q60 73 66 67" fill="none" stroke="#0b0914" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>
+</button>
+
 <script>
 (function () {
   var track = document.getElementById("deck");
@@ -135,6 +191,17 @@
   var countEl = document.getElementById("count");
   var prevBtn = document.getElementById("prevBtn");
   var nextBtn = document.getElementById("nextBtn");
+  var flyer = document.getElementById("spriteFlyer");
+  var peeker = document.getElementById("spritePeeker");
+  var bubble = document.getElementById("spriteBubble");
+  var peekBubble = document.getElementById("peekBubble");
+  var tips = [
+    "Hey! Slide right to see how it works.",
+    "Raise your arms to open the melody!",
+    "7 free packs inside — tap any cover to preview.",
+    "Every set builds a real 5-act song.",
+    "100% private. Ready to drop the beat?"
+  ];
   var total = dots.length;
   var current = 0;
 
@@ -148,7 +215,37 @@
     countEl.textContent = "0" + (current + 1) + " / 0" + total;
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
+    bubble.textContent = tips[current] || tips[0];
+    peekBubble.textContent = tips[current] || tips[0];
   }
+
+  // Playful Beat Sprite choreography: fly saucer -> hide -> peek without saucer -> repeat
+  function showBubble(el) {
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove("show"); }, 3400);
+  }
+  flyer.addEventListener("click", function () { showBubble(bubble); });
+  peeker.addEventListener("click", function () { showBubble(peekBubble); });
+
+  function cycleMascot() {
+    var r = Math.random();
+    if (r < 0.55) {
+      peeker.classList.remove("is-peeking");
+      flyer.classList.add("is-flying");
+      setTimeout(function () { flyer.classList.remove("is-flying"); }, 9500);
+    } else {
+      flyer.classList.remove("is-flying");
+      peeker.style.right = (14 + Math.floor(Math.random() * 44)) + "px";
+      peeker.classList.add("is-peeking");
+      setTimeout(function () { peeker.classList.remove("is-peeking"); }, 5200);
+    }
+  }
+  setTimeout(function () {
+    flyer.classList.add("is-flying");
+    setTimeout(function () { showBubble(bubble); }, 1100);
+  }, 600);
+  setInterval(cycleMascot, 12000);
 
   dots.forEach(function (d, idx) { d.addEventListener("click", function () { go(idx); }); });
   prevBtn.addEventListener("click", function () { go(current - 1); });

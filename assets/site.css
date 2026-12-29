@@ -596,3 +596,100 @@ footer nav a { color: var(--ink-dim); }
   .slide-packs .pack-tile { padding: 12px; }
 }
 
+/* Beat Sprite flying saucer + peeking helper mascot */
+.sprite-flyer {
+  position: fixed;
+  z-index: 25;
+  top: 14%;
+  right: -130px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(255, 94, 58, 0.28));
+}
+.sprite-flyer.is-flying {
+  pointer-events: auto;
+  animation: saucer-glide 9.5s ease-in-out forwards;
+}
+.sprite-flyer .sprite-head {
+  transform-origin: 60px 60px;
+  animation: sprite-bob 1.2s ease-in-out infinite;
+}
+.sprite-flyer .sprite-eyes,
+.sprite-peeker .sprite-eyes {
+  transform-origin: 60px 58px;
+  animation: sprite-blink 4.5s infinite;
+}
+
+.sprite-peeker {
+  position: fixed;
+  z-index: 25;
+  bottom: -72px;
+  right: 28px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: bottom 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+.sprite-peeker.is-peeking {
+  bottom: 58px;
+}
+
+.sprite-bubble {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  min-width: 170px;
+  max-width: 220px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #f7f4ea;
+  color: #0b0914;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(6px) scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.sprite-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.peek-bubble { right: 0; }
+
+@keyframes saucer-glide {
+  0%   { opacity: 0; transform: translate(0, 10px) rotate(-6deg); }
+  12%  { opacity: 1; transform: translate(-22vw, -8px) rotate(4deg); }
+  45%  { opacity: 1; transform: translate(-52vw, 18px) rotate(-3deg); }
+  78%  { opacity: 1; transform: translate(-76vw, -12px) rotate(5deg); }
+  100% { opacity: 0; transform: translate(-112vw, 6px) rotate(-4deg); }
+}
+@keyframes sprite-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes sprite-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite-flyer.is-flying,
+  .sprite-flyer .sprite-head,
+  .sprite-flyer .sprite-eyes,
+  .sprite-peeker .sprite-eyes {
+    animation: none;
+  }
+}
+
