@@ -14,16 +14,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261228e">
+<link rel="stylesheet" href="/assets/site.css?v=20261228f">
 </head>
 <body class="deck-body">
 
 <header class="deck-hud-top">
-  <a class="brand" href="#s1"><img src="/assets/vinyl-logo.png" alt="Dancemaxing logo">Dancemaxing</a>
+  <a class="brand" href="#s1"><img src="/assets/vinyl-logo.png" alt="Dancemaxing logo"><span>Dancemaxing</span></a>
   <div class="deck-top-actions">
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">Dark</button>
-    <a class="deck-pill-link" href="/links/">Links</a>
-    <a class="deck-pill-cta" href="/join/">Join Beta</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle light/dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+    <a class="deck-pill-cta" href="/waitlist/">Waitlist</a>
   </div>
 </header>
 
@@ -48,8 +50,8 @@
       </div>
       <h1>Dancers<span class="follow">Are DJs.</span></h1>
       <div class="cta-row">
-        <a class="btn" href="/join/"><span class="dot"></span>Join Free Beta</a>
-        <a class="btn ghost" href="/waitlist/">Waitlist</a>
+        <a class="btn" href="/waitlist/">Get Early Access</a>
+        <a class="btn ghost" href="/join/">Try Beta</a>
       </div>
       <p class="swipe-hint">Slide &rarr;</p>
     </div>
@@ -119,13 +121,11 @@
       <img class="end-icon" src="/assets/icon-1024.png" alt="Beat Sprite" width="110" height="110">
       <h2>Drop the beat.</h2>
       <div class="cta-row" style="justify-content:center;">
-        <a class="btn" href="/join/"><span class="dot"></span>Join Free Beta</a>
-        <a class="btn ghost" href="/waitlist/">Waitlist</a>
+        <a class="btn" href="/waitlist/">Get Early Access</a>
+        <a class="btn ghost" href="/join/">Try Beta</a>
       </div>
-      <p class="trust-line">On-device AI &middot; Zero ads &middot; Free beta</p>
+      <p class="trust-line">On-device AI &middot; Zero ads &middot; Private by default</p>
       <div class="slide-legal">
-        <a href="/dancers/">Dancers</a>
-        <a href="/dj/">DJs</a>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
@@ -314,7 +314,7 @@
   var root = document.documentElement, themeBtn = document.getElementById("themeToggle"), themeMeta = document.getElementById("themeColorMeta");
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
-    themeBtn.textContent = t === "light" ? "Dark" : "Light";
+    themeBtn.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
     themeMeta.setAttribute("content", t === "light" ? "#f7f4ea" : "#0b0914");
   }
   var savedTheme = "light";

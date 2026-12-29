@@ -104,7 +104,8 @@ body::before {
 }
 .btn:hover { text-decoration: none; filter: brightness(1.06); transform: translateY(-1px); }
 .btn:active { transform: scale(0.96); }
-.btn.ghost { background: transparent; color: var(--mint); border-color: rgba(0, 255, 136, 0.45); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); text-decoration: none; }
 .btn .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
 .trust-row {
   margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;
@@ -473,17 +474,23 @@ footer nav a { color: var(--ink-dim); }
   background: linear-gradient(to bottom, var(--hud-fade), transparent);
 }
 .theme-toggle {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink);
-  background: var(--card);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-dim);
+  background: transparent;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 8px 13px;
+  padding: 0;
   cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
-.deck-top-actions { display: flex; align-items: center; gap: 8px; }
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink-dim); }
+html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+.deck-top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.deck-hud-top .brand { gap: 10px; white-space: nowrap; }
 .deck-pill-link {
   font-family: var(--mono);
   font-size: 13px;
@@ -492,16 +499,19 @@ footer nav a { color: var(--ink-dim); }
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
 }
 .deck-pill-cta {
   font-size: 13px;
   font-weight: 700;
-  color: #08060f;
-  background: var(--mint);
+  color: #f7f4ea;
+  background: var(--ink);
   padding: 8px 16px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.deck-pill-cta:hover { text-decoration: none; filter: brightness(1.06); }
+.deck-pill-cta:hover { text-decoration: none; opacity: 0.88; }
 
 .deck-track {
   display: flex;
