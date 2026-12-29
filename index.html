@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dancemaxing: Dancers Are DJs</title>
-<meta name="description" content="Dancemaxing turns dancers into DJs on one iPhone. Swipe through the deck to see how your body conducts live music.">
+<meta name="description" content="Dancers Are DJs. Your body conducts live music on one iPhone.">
 <meta property="og:title" content="Dancemaxing: Dancers Are DJs">
-<meta property="og:description" content="Your body is the instrument. Live beats follow every move on one iPhone.">
+<meta property="og:description" content="Your body is the instrument. Move and hear the beat follow.">
 <meta property="og:image" content="/assets/icon-1024.png">
 <meta name="theme-color" content="#f7f4ea" id="themeColorMeta">
 <link rel="icon" href="/assets/favicon.png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261228d">
+<link rel="stylesheet" href="/assets/site.css?v=20261228e">
 </head>
 <body class="deck-body">
 
@@ -29,64 +29,83 @@
 
 <main class="deck-track" id="deck" aria-label="Dancemaxing deck">
 
-  <!-- SLIDE 1: HERO -->
+  <!-- SLIDE 1: HERO (visual equalizer) -->
   <section class="slide" id="s1">
     <div class="slide-inner hero-slide">
-      <p class="label"><span class="live-dot"></span> Public Beta &middot; One iPhone</p>
+      <div class="viz-row" aria-hidden="true">
+        <span class="viz-bar" style="--h:42%;--d:0s"></span>
+        <span class="viz-bar" style="--h:82%;--d:0.12s"></span>
+        <span class="viz-bar" style="--h:64%;--d:0.24s"></span>
+        <span class="viz-bar cyan" style="--h:96%;--d:0.08s"></span>
+        <span class="viz-bar" style="--h:54%;--d:0.3s"></span>
+        <span class="viz-bar" style="--h:88%;--d:0.18s"></span>
+        <span class="viz-bar cyan" style="--h:72%;--d:0.22s"></span>
+        <span class="viz-bar" style="--h:46%;--d:0.05s"></span>
+        <span class="viz-bar" style="--h:92%;--d:0.15s"></span>
+        <span class="viz-bar cyan" style="--h:60%;--d:0.28s"></span>
+        <span class="viz-bar" style="--h:78%;--d:0.1s"></span>
+        <span class="viz-bar" style="--h:48%;--d:0.2s"></span>
+      </div>
       <h1>Dancers<span class="follow">Are DJs.</span></h1>
-      <p class="lede">Prop your phone up, step back, and move. Your body conducts live music in real time with zero buttons.</p>
       <div class="cta-row">
         <a class="btn" href="/join/"><span class="dot"></span>Join Free Beta</a>
-        <a class="btn ghost" href="/waitlist/">Join Waitlist</a>
+        <a class="btn ghost" href="/waitlist/">Waitlist</a>
       </div>
-      <p class="swipe-hint">Slide right &rarr; or press &rarr;</p>
+      <p class="swipe-hint">Slide &rarr;</p>
     </div>
   </section>
 
-  <!-- SLIDE 2: THE INSTRUMENT -->
+  <!-- SLIDE 2: VISUAL BODY DECK -->
   <section class="slide" id="s2">
     <div class="slide-inner">
-      <p class="label">The Instrument</p>
-      <h2>Four zones. Zero buttons.</h2>
-      <p class="intro">Your body is the mixer. Move naturally and the music responds every bar.</p>
-      <div class="deck-grid slide-grid">
-        <div class="deck-card"><span class="badge mint">ARMS</span><h3>Shape the melody</h3><p>Lift and sweep to open filters, chords, and space.</p></div>
-        <div class="deck-card"><span class="badge cyan">HIPS</span><h3>Drive the bass</h3><p>Lock into the pocket for warm groove swing.</p></div>
-        <div class="deck-card"><span class="badge violet">LEGS</span><h3>Drop the drums</h3><p>Bounce to build energy; step back to pull layers.</p></div>
-        <div class="deck-card"><span class="badge ember">STILLNESS</span><h3>Cut to the break</h3><p>Hold a freeze and the beat drops out on cue.</p></div>
+      <h2>Your body is the deck.</h2>
+      <div class="deck-grid slide-grid visual-deck">
+        <div class="deck-card v-card">
+          <span class="badge mint">ARMS</span>
+          <div class="mini-eq" aria-hidden="true"><i style="--mh:90%"></i><i style="--mh:50%"></i><i style="--mh:75%"></i><i style="--mh:40%"></i></div>
+          <h3>Melody</h3>
+        </div>
+        <div class="deck-card v-card">
+          <span class="badge cyan">HIPS</span>
+          <div class="mini-eq cyan" aria-hidden="true"><i style="--mh:65%"></i><i style="--mh:95%"></i><i style="--mh:55%"></i><i style="--mh:80%"></i></div>
+          <h3>Bass</h3>
+        </div>
+        <div class="deck-card v-card">
+          <span class="badge violet">LEGS</span>
+          <div class="mini-eq" aria-hidden="true"><i style="--mh:100%"></i><i style="--mh:35%"></i><i style="--mh:90%"></i><i style="--mh:45%"></i></div>
+          <h3>Drums</h3>
+        </div>
+        <div class="deck-card v-card">
+          <span class="badge ember">FREEZE</span>
+          <div class="mini-eq flat" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h3>Drop</h3>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: SOUND PACKS -->
+  <!-- SLIDE 3: INTERACTIVE SOUND PACK ALBUM COVERS -->
   <section class="slide" id="s3">
     <div class="slide-inner">
-      <p class="label">Sound Store &middot; 7 Free Live Packs</p>
-      <h2>Built-in clubs. Infinite moves.</h2>
-      <p class="intro">Download verified packs straight inside Profile. Preview any BPM right on the album cover.</p>
-      <div class="pack-strip slide-packs">
-        <div class="pack-tile p-house"><b>House</b><span>124 BPM &middot; Dancers</span></div>
-        <div class="pack-tile p-deep"><b>Deep House</b><span>125 BPM &middot; Dancers</span></div>
-        <div class="pack-tile p-boom"><b>Boom Bap</b><span>88 BPM &middot; Creators</span></div>
-        <div class="pack-tile p-electro"><b>Electro</b><span>140 BPM &middot; DJs</span></div>
-        <div class="pack-tile p-breaks"><b>Breaks</b><span>145 BPM &middot; Creators</span></div>
-        <div class="pack-tile p-ghetto"><b>Ghetto House</b><span>140 BPM &middot; DJs</span></div>
-        <div class="pack-tile p-juke"><b>Juke</b><span>130 BPM &middot; Dancers</span></div>
+      <h2>Tap a cover to hear it.</h2>
+      <div class="album-shelf">
+        <button class="album-btn p-house" type="button" data-bpm="124" data-style="house"><b>House</b><span>124</span><em>&#9654;</em></button>
+        <button class="album-btn p-deep" type="button" data-bpm="125" data-style="house"><b>Deep</b><span>125</span><em>&#9654;</em></button>
+        <button class="album-btn p-boom" type="button" data-bpm="88" data-style="boombap"><b>Boom Bap</b><span>88</span><em>&#9654;</em></button>
+        <button class="album-btn p-electro" type="button" data-bpm="140" data-style="house"><b>Electro</b><span>140</span><em>&#9654;</em></button>
+        <button class="album-btn p-breaks" type="button" data-bpm="145" data-style="breaks"><b>Breaks</b><span>145</span><em>&#9654;</em></button>
+        <button class="album-btn p-juke" type="button" data-bpm="130" data-style="juke"><b>Juke</b><span>130</span><em>&#9654;</em></button>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: 5-ACT TIMELINE -->
+  <!-- SLIDE 4: 5-ACT VISUAL ARC -->
   <section class="slide" id="s4">
-    <div class="slide-inner split">
-      <div>
-        <p class="label">Not a Loop &middot; A Real Track</p>
-        <h2>Every dance becomes a song you keep.</h2>
-        <p class="intro">A live 5-act timeline tracks your set from Setup through Climax and Outro. Tap Save Song anytime for audio, MIDI, and your 4K take.</p>
-      </div>
-      <div class="act-card">
+    <div class="slide-inner">
+      <h2>5-act song. Live.</h2>
+      <div class="act-card visual-acts">
         <div class="act-row"><span class="act-bar mint" style="width:36%"></span><b>SETUP</b></div>
-        <div class="act-row"><span class="act-bar cyan" style="width:62%"></span><b>ESCALATION</b></div>
+        <div class="act-row"><span class="act-bar cyan" style="width:62%"></span><b>BUILD</b></div>
         <div class="act-row"><span class="act-bar violet" style="width:45%"></span><b>BRIDGE</b></div>
         <div class="act-row"><span class="act-bar ember" style="width:94%"></span><b>CLIMAX</b></div>
         <div class="act-row"><span class="act-bar ink" style="width:30%"></span><b>OUTRO</b></div>
@@ -94,16 +113,16 @@
     </div>
   </section>
 
-  <!-- SLIDE 5: PRIVATE & JOIN -->
+  <!-- SLIDE 5: GO -->
   <section class="slide" id="s5">
     <div class="slide-inner cta-inner" style="text-align:center;">
-      <p class="label">Private by Default</p>
-      <h2>Step back. Move.<span class="follow">Drop the beat.</span></h2>
-      <p class="intro" style="margin:0 auto;">Camera pose reading runs locally on Apple Silicon. Zero ads, zero tracking, zero account wall.</p>
+      <img class="end-icon" src="/assets/icon-1024.png" alt="Beat Sprite" width="110" height="110">
+      <h2>Drop the beat.</h2>
       <div class="cta-row" style="justify-content:center;">
         <a class="btn" href="/join/"><span class="dot"></span>Join Free Beta</a>
-        <a class="btn ghost" href="/waitlist/">Join Waitlist</a>
+        <a class="btn ghost" href="/waitlist/">Waitlist</a>
       </div>
+      <p class="trust-line">On-device AI &middot; Zero ads &middot; Free beta</p>
       <div class="slide-legal">
         <a href="/dancers/">Dancers</a>
         <a href="/dj/">DJs</a>
@@ -131,9 +150,8 @@
 
 <!-- Flying Beat Sprite mascot on coral-ember vinyl saucer -->
 <button class="sprite-flyer" id="spriteFlyer" type="button" aria-label="Beat Sprite helper">
-  <span class="sprite-bubble" id="spriteBubble" role="status">Slide right to explore!</span>
+  <span class="sprite-bubble" id="spriteBubble" role="status">Slide right!</span>
   <svg class="sprite-svg" viewBox="0 0 120 120" width="88" height="88" aria-hidden="true">
-    <!-- Vinyl Saucer -->
     <g class="sprite-saucer">
       <ellipse cx="60" cy="94" rx="46" ry="13" fill="#ff5e3a" stroke="#0b0914" stroke-width="3"/>
       <ellipse cx="60" cy="92" rx="34" ry="8.5" fill="none" stroke="#f7f4ea" stroke-width="1.5" opacity="0.65"/>
@@ -142,16 +160,13 @@
       <path d="M12 86 Q10 95 16 101" stroke="#38bdf8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
       <path d="M108 86 Q110 95 104 101" stroke="#38bdf8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
     </g>
-    <!-- Cute Headphones + Beat Sprite Body -->
     <g class="sprite-head">
       <path d="M31 54 C31 28 89 28 89 54" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
       <rect x="23" y="48" width="12" height="22" rx="6" fill="#38bdf8" stroke="#0b0914" stroke-width="2.5"/>
       <rect x="85" y="48" width="12" height="22" rx="6" fill="#38bdf8" stroke="#0b0914" stroke-width="2.5"/>
       <rect x="33" y="34" width="54" height="50" rx="26" fill="#f7f4ea" stroke="#0b0914" stroke-width="3"/>
-      <!-- Bouncy feet -->
       <ellipse cx="47" cy="83" rx="7" ry="4.5" fill="#f7f4ea" stroke="#0b0914" stroke-width="2.5"/>
       <ellipse cx="73" cy="83" rx="7" ry="4.5" fill="#f7f4ea" stroke="#0b0914" stroke-width="2.5"/>
-      <!-- Eyes + cheeks + smile -->
       <g class="sprite-eyes">
         <circle cx="49" cy="57" r="4.8" fill="#0b0914"/>
         <circle cx="71" cy="57" r="4.8" fill="#0b0914"/>
@@ -167,7 +182,7 @@
 
 <!-- Peeking Beat Sprite (no saucer) from bottom corner -->
 <button class="sprite-peeker" id="spritePeeker" type="button" aria-label="Beat Sprite tip">
-  <span class="sprite-bubble peek-bubble" id="peekBubble">Tap me for a tip!</span>
+  <span class="sprite-bubble peek-bubble" id="peekBubble">Tap me!</span>
   <svg viewBox="0 0 120 90" width="76" height="58" aria-hidden="true">
     <path d="M31 54 C31 28 89 28 89 54" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
     <rect x="23" y="48" width="12" height="22" rx="6" fill="#38bdf8" stroke="#0b0914" stroke-width="2.5"/>
@@ -196,40 +211,14 @@
   var peeker = document.getElementById("spritePeeker");
   var bubble = document.getElementById("spriteBubble");
   var peekBubble = document.getElementById("peekBubble");
-  var tips = [
-    "Hey! Slide right to see how it works.",
-    "Raise your arms to open the melody!",
-    "7 free packs inside — tap any cover to preview.",
-    "Every set builds a real 5-act song.",
-    "100% private. Ready to drop the beat?"
-  ];
+  var tips = ["Slide right →", "Move = mix!", "Tap a cover!", "Every set = a song.", "Ready?"];
   var total = dots.length;
   var current = 0;
 
   function go(i) {
     current = Math.max(0, Math.min(total - 1, i));
     track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
-    // Theme toggle: defaults to Light Mode, remembers user's choice
-  var root = document.documentElement;
-  var themeBtn = document.getElementById("themeToggle");
-  var themeMeta = document.getElementById("themeColorMeta");
-  function applyTheme(t) {
-    root.setAttribute("data-theme", t);
-    if (themeBtn) themeBtn.textContent = t === "light" ? "Dark" : "Light";
-    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f7f4ea" : "#0b0914");
-  }
-  var savedTheme = "light";
-  try { savedTheme = localStorage.getItem("dm_theme") || "light"; } catch (_) {}
-  applyTheme(savedTheme === "dark" ? "dark" : "light");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try { localStorage.setItem("dm_theme", next); } catch (_) {}
-    });
-  }
-
-  sync();
+    sync();
   }
   function sync() {
     dots.forEach(function (d, idx) { d.classList.toggle("active", idx === current); });
@@ -240,38 +229,72 @@
     peekBubble.textContent = tips[current] || tips[0];
   }
 
-  // Playful Beat Sprite choreography: fly saucer -> hide -> peek without saucer -> repeat
   function showBubble(el) {
     el.classList.add("show");
     clearTimeout(el._t);
-    el._t = setTimeout(function () { el.classList.remove("show"); }, 3400);
+    el._t = setTimeout(function () { el.classList.remove("show"); }, 3000);
   }
   flyer.addEventListener("click", function () { showBubble(bubble); });
   peeker.addEventListener("click", function () { showBubble(peekBubble); });
 
   function cycleMascot() {
-    var r = Math.random();
-    if (r < 0.55) {
+    if (Math.random() < 0.55) {
       peeker.classList.remove("is-peeking");
       flyer.classList.add("is-flying");
       setTimeout(function () { flyer.classList.remove("is-flying"); }, 9500);
     } else {
       flyer.classList.remove("is-flying");
-      peeker.style.right = (14 + Math.floor(Math.random() * 44)) + "px";
+      peeker.style.right = (16 + Math.floor(Math.random() * 44)) + "px";
       peeker.classList.add("is-peeking");
       setTimeout(function () { peeker.classList.remove("is-peeking"); }, 5200);
     }
   }
-  setTimeout(function () {
-    flyer.classList.add("is-flying");
-    setTimeout(function () { showBubble(bubble); }, 1100);
-  }, 600);
+  setTimeout(function () { flyer.classList.add("is-flying"); }, 700);
   setInterval(cycleMascot, 12000);
+
+  // Real interactive Web Audio BPM preview on Slide 3 album covers
+  var ctx = null, timer = null, activeBtn = null;
+  function stopGroove() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (activeBtn) { activeBtn.classList.remove("playing"); activeBtn.querySelector("em").textContent = "▶"; activeBtn = null; }
+  }
+  function kick(t) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.14);
+    g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.2);
+  }
+  function hat(t) {
+    var b = ctx.createBuffer(1, ctx.sampleRate * 0.04, ctx.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    var s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = b; g.gain.setValueAtTime(0.16, t);
+    s.connect(g).connect(ctx.destination); s.start(t);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".album-btn"), function (btn) {
+    btn.addEventListener("click", function () {
+      if (activeBtn === btn) { stopGroove(); return; }
+      stopGroove();
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var bpm = Number(btn.getAttribute("data-bpm")) || 124;
+      var style = btn.getAttribute("data-style") || "house";
+      var step = 0, ms = (60 / bpm / 4) * 1000;
+      activeBtn = btn; btn.classList.add("playing"); btn.querySelector("em").textContent = "■";
+      var kicks = style === "boombap" ? [0, 7, 10] : style === "juke" ? [0, 3, 6, 8, 12] : style === "breaks" ? [0, 6, 10] : [0, 4, 8, 12];
+      var hats = style === "juke" ? [0,2,4,6,8,10,12,14] : [2,6,10,14];
+      timer = setInterval(function () {
+        var t = ctx.currentTime;
+        if (kicks.indexOf(step) !== -1) kick(t);
+        if (hats.indexOf(step) !== -1) hat(t);
+        step = (step + 1) % 16;
+      }, ms);
+    });
+  });
 
   dots.forEach(function (d, idx) { d.addEventListener("click", function () { go(idx); }); });
   prevBtn.addEventListener("click", function () { go(current - 1); });
   nextBtn.addEventListener("click", function () { go(current + 1); });
-
   var raf = null;
   track.addEventListener("scroll", function () {
     if (raf) cancelAnimationFrame(raf);
@@ -280,40 +303,28 @@
       if (idx !== current) { current = idx; sync(); }
     });
   }, { passive: true });
-
   window.addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight") go(current + 1);
     if (e.key === "ArrowLeft") go(current - 1);
   });
-
-  // Allow vertical mouse wheel to glide horizontally across the deck
   track.addEventListener("wheel", function (e) {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      e.preventDefault();
-      track.scrollLeft += e.deltaY;
-    }
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); track.scrollLeft += e.deltaY; }
   }, { passive: false });
 
-  // Theme toggle: defaults to Light Mode, remembers user's choice
-  var root = document.documentElement;
-  var themeBtn = document.getElementById("themeToggle");
-  var themeMeta = document.getElementById("themeColorMeta");
+  var root = document.documentElement, themeBtn = document.getElementById("themeToggle"), themeMeta = document.getElementById("themeColorMeta");
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
-    if (themeBtn) themeBtn.textContent = t === "light" ? "Dark" : "Light";
-    if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#f7f4ea" : "#0b0914");
+    themeBtn.textContent = t === "light" ? "Dark" : "Light";
+    themeMeta.setAttribute("content", t === "light" ? "#f7f4ea" : "#0b0914");
   }
   var savedTheme = "light";
   try { savedTheme = localStorage.getItem("dm_theme") || "light"; } catch (_) {}
   applyTheme(savedTheme === "dark" ? "dark" : "light");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try { localStorage.setItem("dm_theme", next); } catch (_) {}
-    });
-  }
-
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("dm_theme", next); } catch (_) {}
+  });
   sync();
 })();
 </script>
