@@ -252,25 +252,104 @@
   setTimeout(function () { flyer.classList.add("is-flying"); }, 700);
   setInterval(cycleMascot, 12000);
 
-  // Real interactive Web Audio BPM preview on Slide 3 album covers
+  // Rich, genre-accurate Web Audio grooves on Slide 3 album covers
   var ctx = null, timer = null, activeBtn = null;
   function stopGroove() {
     if (timer) { clearInterval(timer); timer = null; }
     if (activeBtn) { activeBtn.classList.remove("playing"); activeBtn.querySelector("em").textContent = "▶"; activeBtn = null; }
   }
-  function kick(t) {
+  function mkNoise(dur) {
+    var b = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * dur)), ctx.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function playKick(t, freqStart, dur, vol) {
     var o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.14);
-    g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.2);
+    o.type = "sine";
+    o.frequency.setValueAtTime(freqStart, t);
+    o.frequency.exponentialRampToValueAtTime(42, t + dur * 0.65);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
   }
-  function hat(t) {
-    var b = ctx.createBuffer(1, ctx.sampleRate * 0.04, ctx.sampleRate), d = b.getChannelData(0);
-    for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
-    var s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = b; g.gain.setValueAtTime(0.16, t);
-    s.connect(g).connect(ctx.destination); s.start(t);
+  function playSnare(t, dur, vol, hpFreq) {
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = mkNoise(dur);
+    f.type = "bandpass"; f.frequency.setValueAtTime(hpFreq, t); f.Q.setValueAtTime(1.1, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    s.connect(f).connect(g).connect(ctx.destination);
+    s.start(t);
   }
+  function playHat(t, dur, vol) {
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = mkNoise(dur);
+    f.type = "highpass"; f.frequency.setValueAtTime(6800, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    s.connect(f).connect(g).connect(ctx.destination);
+    s.start(t);
+  }
+  function playBass(t, hz, dur, type, cutoff, vol) {
+    var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(hz, t);
+    f.type = "lowpass"; f.frequency.setValueAtTime(cutoff, t); f.frequency.exponentialRampToValueAtTime(Math.max(120, cutoff * 0.25), t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(f).connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  function playChord(t, freqs, dur, type, cutoff, vol) {
+    var f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = "lowpass"; f.frequency.setValueAtTime(cutoff, t);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    f.connect(g).connect(ctx.destination);
+    freqs.forEach(function (hz) {
+      var o = ctx.createOscillator();
+      o.type = type; o.frequency.setValueAtTime(hz, t);
+      o.connect(f); o.start(t); o.stop(t + dur + 0.03);
+    });
+  }
+
+  var GENRES = {
+    house: {
+      kicks: [0,4,8,12], snares: [4,12], hats: [2,6,10,14], hatDur: 0.11, swing: 0,
+      bass: { 2: 55, 6: 55, 10: 65.4, 14: 49 }, bassType: "sawtooth", bassCut: 520,
+      chords: { 2: [220,261.6,329.6,392], 6: [220,261.6,329.6,392], 10: [246.9,293.7,349.2,440], 14: [196,246.9,293.7,349.2] },
+      chordType: "triangle", chordDur: 0.19, chordCut: 1900, chordVol: 0.14
+    },
+    deep: {
+      kicks: [0,4,8,12], snares: [4,12], hats: [0,2,4,6,8,10,12,14], hatDur: 0.06, swing: 0.015,
+      bass: { 0: 49, 3: 49, 6: 58.3, 10: 43.7, 14: 49 }, bassType: "sine", bassCut: 360,
+      chords: { 0: [196,233.1,293.7,349.2,440], 8: [174.6,220,261.6,329.6,392] },
+      chordType: "sine", chordDur: 0.72, chordCut: 1100, chordVol: 0.11
+    },
+    boombap: {
+      kicks: [0,7,10], snares: [4,12], hats: [0,2,4,6,8,10,12,14], hatDur: 0.055, swing: 0.032,
+      bass: { 0: 55, 7: 55, 10: 65.4, 14: 49 }, bassType: "triangle", bassCut: 340,
+      chords: { 0: [220,261.6,329.6,392], 10: [196,246.9,293.7,392] },
+      chordType: "triangle", chordDur: 0.42, chordCut: 980, chordVol: 0.13
+    },
+    electro: {
+      kicks: [0,3,6,10], snares: [4,12], hats: [0,2,4,6,8,10,12,14], hatDur: 0.045, swing: 0,
+      bass: { 0: 55, 2: 110, 3: 55, 6: 65.4, 8: 55, 10: 130.8, 12: 49, 14: 98 }, bassType: "sawtooth", bassCut: 1200,
+      chords: { 0: [220,329.6], 8: [261.6,392] },
+      chordType: "square", chordDur: 0.12, chordCut: 1400, chordVol: 0.07
+    },
+    breaks: {
+      kicks: [0,6,10], snares: [4,9,12,15], hats: [0,2,4,6,8,10,12,14], hatDur: 0.05, swing: 0,
+      bass: { 0: 61.7, 3: 61.7, 6: 73.4, 10: 55, 13: 65.4 }, bassType: "sawtooth", bassCut: 780,
+      chords: { 0: [246.9,293.7,370], 10: [220,261.6,329.6] },
+      chordType: "sawtooth", chordDur: 0.16, chordCut: 1200, chordVol: 0.06
+    },
+    juke: {
+      kicks: [0,3,6,8,11,14], snares: [4,12], hats: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], hatDur: 0.032, swing: 0,
+      bass: { 0: 65.4, 3: 65.4, 6: 73.4, 8: 58.3, 11: 65.4, 14: 77.8 }, bassType: "square", bassCut: 520,
+      chords: { 0: [261.6,329.6,392], 6: [261.6,329.6,392], 11: [293.7,349.2,440] },
+      chordType: "triangle", chordDur: 0.10, chordCut: 2100, chordVol: 0.12
+    }
+  };
+
   Array.prototype.forEach.call(document.querySelectorAll(".album-btn"), function (btn) {
     btn.addEventListener("click", function () {
       if (activeBtn === btn) { stopGroove(); return; }
@@ -278,15 +357,19 @@
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       if (ctx.state === "suspended") ctx.resume();
       var bpm = Number(btn.getAttribute("data-bpm")) || 124;
-      var style = btn.getAttribute("data-style") || "house";
+      var label = (btn.querySelector("b").textContent || "").toLowerCase();
+      var key = label.indexOf("deep") !== -1 ? "deep" : label.indexOf("boom") !== -1 ? "boombap" : label.indexOf("electro") !== -1 ? "electro" : label.indexOf("break") !== -1 ? "breaks" : label.indexOf("juke") !== -1 ? "juke" : "house";
+      var g = GENRES[key] || GENRES.house;
       var step = 0, ms = (60 / bpm / 4) * 1000;
       activeBtn = btn; btn.classList.add("playing"); btn.querySelector("em").textContent = "■";
-      var kicks = style === "boombap" ? [0, 7, 10] : style === "juke" ? [0, 3, 6, 8, 12] : style === "breaks" ? [0, 6, 10] : [0, 4, 8, 12];
-      var hats = style === "juke" ? [0,2,4,6,8,10,12,14] : [2,6,10,14];
       timer = setInterval(function () {
-        var t = ctx.currentTime;
-        if (kicks.indexOf(step) !== -1) kick(t);
-        if (hats.indexOf(step) !== -1) hat(t);
+        var sw = (step % 2 === 1) ? g.swing : 0;
+        var t = ctx.currentTime + sw;
+        if (g.kicks.indexOf(step) !== -1) playKick(t, key === "juke" ? 175 : key === "boombap" ? 130 : 155, key === "boombap" ? 0.22 : 0.17, 0.52);
+        if (g.snares.indexOf(step) !== -1) playSnare(t, key === "boombap" ? 0.14 : 0.095, key === "deep" ? 0.16 : 0.26, key === "boombap" ? 1400 : 2100);
+        if (g.hats.indexOf(step) !== -1) playHat(t, g.hatDur, (step % 2 === 1) ? 0.07 : 0.11);
+        if (g.bass[step]) playBass(t, g.bass[step], 0.20, g.bassType, g.bassCut, key === "deep" ? 0.34 : 0.22);
+        if (g.chords[step]) playChord(t, g.chords[step], g.chordDur, g.chordType, g.chordCut, g.chordVol);
         step = (step + 1) % 16;
       }, ms);
     });
