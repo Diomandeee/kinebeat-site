@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dancemaxing: Dancers Are DJs</title>
-<meta name="description" content="Dancemaxing turns dancers into DJs on one iPhone. Prop your phone up, move your body, and live music follows every bar. Free on TestFlight.">
+<meta name="description" content="Dancemaxing turns dancers into DJs on one iPhone. Swipe through the deck to see how your body conducts live music.">
 <meta property="og:title" content="Dancemaxing: Dancers Are DJs">
 <meta property="og:description" content="Your body is the instrument. Live beats follow every move on one iPhone.">
 <meta property="og:image" content="/assets/icon-1024.png">
-<meta name="theme-color" content="#0a0814">
+<meta name="theme-color" content="#07050d">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,117 +16,72 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-<header class="wrap top">
-  <a class="brand" href="/"><img src="/assets/apple-touch-icon.png" alt="Dancemaxing icon">Dancemaxing</a>
-  <nav>
-    <a class="hide-sm" href="#instrument">Instrument</a>
-    <a class="hide-sm" href="#packs">Sound Packs</a>
-    <a href="/support/">Support</a>
-    <a href="/privacy/">Privacy</a>
-    <a href="/terms/">Terms</a>
-  </nav>
+<body class="deck-body">
+
+<header class="deck-hud-top">
+  <a class="brand" href="#s1"><img src="/assets/apple-touch-icon.png" alt="Dancemaxing icon">Dancemaxing</a>
+  <div class="deck-top-actions">
+    <a class="deck-pill-link" href="/links/">Links</a>
+    <a class="deck-pill-cta" href="/join/">Join Beta</a>
+  </div>
 </header>
 
-<main>
-  <section class="wrap hero">
-    <div>
-      <p class="label rise"><span class="live-dot"></span> Public Beta &middot; One iPhone</p>
-      <h1 class="rise d1">Dancers<span class="follow">Are DJs.</span></h1>
-      <p class="lede rise d2">Prop your iPhone up, step back, and move. Your body conducts the beat in real time. Record the take, save the song, and keep every frame on your phone.</p>
-      <div class="cta-row rise d3">
+<main class="deck-track" id="deck" aria-label="Dancemaxing deck">
+
+  <!-- SLIDE 1: HERO -->
+  <section class="slide" id="s1">
+    <div class="slide-inner hero-slide">
+      <p class="label"><span class="live-dot"></span> Public Beta &middot; One iPhone</p>
+      <h1>Dancers<span class="follow">Are DJs.</span></h1>
+      <p class="lede">Prop your phone up, step back, and move. Your body conducts live music in real time with zero buttons.</p>
+      <div class="cta-row">
         <a class="btn" href="/join/"><span class="dot"></span>Join Free Beta</a>
         <a class="btn ghost" href="/waitlist/">Join Waitlist</a>
       </div>
-      <div class="trust-row rise d4">
-        <span>No account required</span>
-        <span>&bull;</span>
-        <span>7 free sound packs</span>
-        <span>&bull;</span>
-        <span>Video stays on device</span>
-      </div>
-    </div>
-
-    <div class="stage rise d4" aria-hidden="true">
-      <div class="stage-top">
-        <span class="pill-live">ACT 03 &middot; CLIMAX</span>
-        <span class="label">124 BPM</span>
-      </div>
-      <svg viewBox="0 0 400 440">
-        <defs>
-          <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#00ff88"/>
-            <stop offset="50%" stop-color="#8b5cf6"/>
-            <stop offset="100%" stop-color="#ff6b35"/>
-          </linearGradient>
-        </defs>
-        <path class="wave b" d="M12 370 C 70 310, 140 420, 200 365 S 330 310, 388 370"/>
-        <path class="wave" d="M12 396 C 72 340, 138 438, 200 392 S 330 340, 388 396" stroke="url(#waveGrad)"/>
-        <g class="body">
-          <circle class="joint-ring" cx="200" cy="88" r="23"/>
-          <line class="bone" x1="200" y1="112" x2="200" y2="246"/>
-          <line class="bone" x1="158" y1="142" x2="242" y2="142"/>
-          <g class="arm-l"><line class="bone" x1="158" y1="142" x2="92" y2="206"/><circle class="joint" cx="92" cy="206" r="7"/></g>
-          <g class="arm-r"><line class="bone" x1="242" y1="142" x2="308" y2="206"/><circle class="joint" cx="308" cy="206" r="7"/></g>
-          <line class="bone" x1="200" y1="246" x2="162" y2="338"/>
-          <line class="bone" x1="200" y1="246" x2="238" y2="338"/>
-          <circle class="joint" cx="158" cy="142" r="6"/><circle class="joint" cx="242" cy="142" r="6"/>
-          <circle class="joint" cx="200" cy="246" r="6"/>
-          <circle class="joint" cx="162" cy="338" r="7"/><circle class="joint" cx="238" cy="338" r="7"/>
-        </g>
-      </svg>
-      <div class="stage-bars">
-        <span style="height:26%"></span><span style="height:48%"></span><span style="height:34%"></span>
-        <span style="height:72%"></span><span style="height:92%"></span><span style="height:64%"></span>
-        <span style="height:80%"></span><span style="height:100%"></span><span style="height:58%"></span>
-        <span style="height:44%"></span><span style="height:86%"></span><span style="height:68%"></span>
-      </div>
-      <span class="readout">arms up &middot; melody open</span>
+      <p class="swipe-hint">Slide right &rarr; or press &rarr;</p>
     </div>
   </section>
 
-  <section class="block" id="instrument">
-    <div class="wrap">
-      <p class="label">The body is the deck</p>
-      <h2>Four layers. Zero buttons while you dance.</h2>
-      <p class="intro">No screens to tap mid-groove. The camera reads how you move on-device and shapes drums, bass, harmony, and texture around your energy.</p>
-      <div class="deck-grid">
-        <div class="deck-card"><span class="idx">01</span><h3>Arms</h3><p>Lift and sweep to open melodies, filters, and stereo space.</p><span class="role mint">MELODY</span></div>
-        <div class="deck-card"><span class="idx">02</span><h3>Hips</h3><p>Lock into the pocket to drive basslines and groove swing.</p><span class="role violet">BASS</span></div>
-        <div class="deck-card"><span class="idx">03</span><h3>Legs</h3><p>Bounce and drop to trigger kick weight, punches, and fills.</p><span class="role ember">DRUMS</span></div>
-        <div class="deck-card"><span class="idx">04</span><h3>Stillness</h3><p>Freeze to strip the drums back and set up the next drop.</p><span class="role ink">BREAK</span></div>
+  <!-- SLIDE 2: THE INSTRUMENT -->
+  <section class="slide" id="s2">
+    <div class="slide-inner">
+      <p class="label">The Instrument</p>
+      <h2>Four zones. Zero buttons.</h2>
+      <p class="intro">Your body is the mixer. Move naturally and the music responds every bar.</p>
+      <div class="deck-grid slide-grid">
+        <div class="deck-card"><span class="badge mint">ARMS</span><h3>Shape the melody</h3><p>Lift and sweep to open filters, chords, and space.</p></div>
+        <div class="deck-card"><span class="badge cyan">HIPS</span><h3>Drive the bass</h3><p>Lock into the pocket for warm groove swing.</p></div>
+        <div class="deck-card"><span class="badge violet">LEGS</span><h3>Drop the drums</h3><p>Bounce to build energy; step back to pull layers.</p></div>
+        <div class="deck-card"><span class="badge ember">STILLNESS</span><h3>Cut to the break</h3><p>Hold a freeze and the beat drops out on cue.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="packs">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="label">In-app Sound Store</p>
-          <h2>Seven free live sound packs.</h2>
-          <p class="intro">Start instantly with House. Download six more commercial-safe packs right inside Profile &rarr; Sound, verified with SHA-256 on device.</p>
-        </div>
-        <a class="btn ghost" href="https://github.com/Diomandeee/dancemaxing-packs/releases/tag/packs-v1" rel="noopener">Browse Pack Release</a>
-      </div>
-      <div class="pack-grid">
-        <div class="pack-tile"><b>House</b><span>124 BPM &middot; Included</span></div>
-        <div class="pack-tile"><b>Deep House</b><span>125 BPM &middot; 69 MB</span></div>
-        <div class="pack-tile"><b>Boom Bap</b><span>88 BPM &middot; 210 MB</span></div>
-        <div class="pack-tile"><b>Electro</b><span>140 BPM &middot; 138 MB</span></div>
-        <div class="pack-tile"><b>Breaks</b><span>145 BPM &middot; 134 MB</span></div>
-        <div class="pack-tile"><b>Ghetto House</b><span>140 BPM &middot; 58 MB</span></div>
-        <div class="pack-tile"><b>Juke</b><span>130 BPM &middot; 61 MB</span></div>
+  <!-- SLIDE 3: SOUND PACKS -->
+  <section class="slide" id="s3">
+    <div class="slide-inner">
+      <p class="label">Sound Store &middot; 7 Free Live Packs</p>
+      <h2>Built-in clubs. Infinite moves.</h2>
+      <p class="intro">Download verified packs straight inside Profile. Preview any BPM right on the album cover.</p>
+      <div class="pack-strip slide-packs">
+        <div class="pack-tile p-house"><b>House</b><span>124 BPM &middot; Dancers</span></div>
+        <div class="pack-tile p-deep"><b>Deep House</b><span>125 BPM &middot; Dancers</span></div>
+        <div class="pack-tile p-boom"><b>Boom Bap</b><span>88 BPM &middot; Creators</span></div>
+        <div class="pack-tile p-electro"><b>Electro</b><span>140 BPM &middot; DJs</span></div>
+        <div class="pack-tile p-breaks"><b>Breaks</b><span>145 BPM &middot; Creators</span></div>
+        <div class="pack-tile p-ghetto"><b>Ghetto House</b><span>140 BPM &middot; DJs</span></div>
+        <div class="pack-tile p-juke"><b>Juke</b><span>130 BPM &middot; Dancers</span></div>
       </div>
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap split">
+  <!-- SLIDE 4: 5-ACT TIMELINE -->
+  <section class="slide" id="s4">
+    <div class="slide-inner split">
       <div>
-        <p class="label">Built like a song, not a loop</p>
-        <h2>Every dance becomes a track you can keep.</h2>
-        <p class="intro">A live 5-act timeline tracks your set from Setup to Escalation, Bridge, Climax, and Outro. Tap Save Song anytime to keep the music, MIDI, and take.</p>
+        <p class="label">Not a Loop &middot; A Real Track</p>
+        <h2>Every dance becomes a song you keep.</h2>
+        <p class="intro">A live 5-act timeline tracks your set from Setup through Climax and Outro. Tap Save Song anytime for audio, MIDI, and your 4K take.</p>
       </div>
       <div class="act-card">
         <div class="act-row"><span class="act-bar mint" style="width:36%"></span><b>SETUP</b></div>
@@ -138,38 +93,91 @@
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <p class="label">Yours by default</p>
-      <h2>Private, fast, and built for real dancers.</h2>
-      <div class="facts">
-        <div class="fact"><h3>No account wall</h3><p>Open the app and start moving in seconds. Optional Sign in with Apple syncs only your name, streak, and takes count.</p></div>
-        <div class="fact"><h3>Stays on your phone</h3><p>Camera pose reading runs locally on Apple Silicon. Your video and voice notes never leave your iPhone.</p></div>
-        <div class="fact"><h3>Challenge friends</h3><p>Track daily groove streaks, save 4K takes to Photos, and share your sets straight from the post-take screen.</p></div>
+  <!-- SLIDE 5: PRIVATE & JOIN -->
+  <section class="slide" id="s5">
+    <div class="slide-inner cta-inner" style="text-align:center;">
+      <p class="label">Private by Default</p>
+      <h2>Step back. Move.<span class="follow">Drop the beat.</span></h2>
+      <p class="intro" style="margin:0 auto;">Camera pose reading runs locally on Apple Silicon. Zero ads, zero tracking, zero account wall.</p>
+      <div class="cta-row" style="justify-content:center;">
+        <a class="btn" href="/join/"><span class="dot"></span>Join Free Beta</a>
+        <a class="btn ghost" href="/waitlist/">Join Waitlist</a>
+      </div>
+      <div class="slide-legal">
+        <a href="/dancers/">Dancers</a>
+        <a href="/dj/">DJs</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
       </div>
     </div>
   </section>
 
-  <section class="block cta-band">
-    <div class="wrap cta-inner">
-      <h2>Step back. Move. Drop the beat.</h2>
-      <a class="btn" href="https://testflight.apple.com/join/KRHVvptA" rel="noopener"><span class="dot"></span>Get Dancemaxing on TestFlight</a>
-    </div>
-  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Dancemaxing &middot; made in Miami</span>
-    <nav>
-      <a href="/join/">Join Beta</a>
-      <a href="/waitlist/">Waitlist</a>
-      <a href="/links/">Links</a>
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-    </nav>
+<nav class="deck-hud-bottom" aria-label="Slide navigation">
+  <button class="deck-arrow" id="prevBtn" aria-label="Previous slide">&larr;</button>
+  <div class="deck-dots" id="dots">
+    <button class="deck-dot active" data-i="0" aria-label="Slide 1"></button>
+    <button class="deck-dot" data-i="1" aria-label="Slide 2"></button>
+    <button class="deck-dot" data-i="2" aria-label="Slide 3"></button>
+    <button class="deck-dot" data-i="3" aria-label="Slide 4"></button>
+    <button class="deck-dot" data-i="4" aria-label="Slide 5"></button>
   </div>
-</footer>
+  <span class="deck-count" id="count">01 / 05</span>
+  <button class="deck-arrow" id="nextBtn" aria-label="Next slide">&rarr;</button>
+</nav>
+
+<script>
+(function () {
+  var track = document.getElementById("deck");
+  var dots = Array.prototype.slice.call(document.querySelectorAll(".deck-dot"));
+  var countEl = document.getElementById("count");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var total = dots.length;
+  var current = 0;
+
+  function go(i) {
+    current = Math.max(0, Math.min(total - 1, i));
+    track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
+    sync();
+  }
+  function sync() {
+    dots.forEach(function (d, idx) { d.classList.toggle("active", idx === current); });
+    countEl.textContent = "0" + (current + 1) + " / 0" + total;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  dots.forEach(function (d, idx) { d.addEventListener("click", function () { go(idx); }); });
+  prevBtn.addEventListener("click", function () { go(current - 1); });
+  nextBtn.addEventListener("click", function () { go(current + 1); });
+
+  var raf = null;
+  track.addEventListener("scroll", function () {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      var idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (idx !== current) { current = idx; sync(); }
+    });
+  }, { passive: true });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") go(current + 1);
+    if (e.key === "ArrowLeft") go(current - 1);
+  });
+
+  // Allow vertical mouse wheel to glide horizontally across the deck
+  track.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      track.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+
+  sync();
+})();
+</script>
 </body>
 </html>
