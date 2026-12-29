@@ -1,16 +1,16 @@
-/* Dancemaxing site — Dancers Are DJs. Dark obsidian, electric mint, violet & ember accents. */
+/* Dancemaxing site — Beat Sprite identity. Midnight indigo, coral-ember, warm cream & electric cyan. */
 :root {
-  --ground: #08060f;
-  --ground-2: #120e21;
-  --card: rgba(255, 255, 255, 0.045);
-  --line: rgba(236, 232, 255, 0.11);
-  --ink: #f3f0ff;
-  --ink-dim: rgba(243, 240, 255, 0.68);
-  --ink-faint: rgba(243, 240, 255, 0.42);
-  --mint: #00ff88;
+  --ground: #0b0914;
+  --ground-2: #151123;
+  --card: rgba(247, 244, 234, 0.045);
+  --line: rgba(247, 244, 234, 0.12);
+  --ink: #f7f4ea;
+  --ink-dim: rgba(247, 244, 234, 0.72);
+  --ink-faint: rgba(247, 244, 234, 0.44);
+  --mint: #ff5e3a;
   --cyan: #38bdf8;
-  --violet: #9d7bff;
-  --ember: #ff6b35;
+  --violet: #ff8a5b;
+  --ember: #ff5e3a;
   --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(18px, 4vw, 56px);
